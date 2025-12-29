@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assign Trainer to Member | EliteFit Gym</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="https://static.vecteezy.com/system/resources/thumbnails/017/764/451/small/universal-black-and-white-logo-with-the-image-of-a-sports-man-good-for-the-gym-vector.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gym-primary': '#1a202c',
+                        'gym-secondary': '#2d3748',
+                        'gym-accent': '#e53e3e',
+                        'gym-highlight': '#3182ce',
+                        'gym-success': '#38a169',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .dashboard-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .form-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .form-card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .hover-scale {
+            transition: transform 0.2s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #e53e3e 0%, #dd6b20 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(229, 62, 62, 0.3);
+        }
+        
+        .form-select {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .form-select:focus {
+            border-color: rgba(229, 62, 62, 0.5);
+            box-shadow: 0 0 0 2px rgba(229, 62, 62, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .form-select option {
+            background: #1a202c;
+            color: white;
+        }
+        
+        .stats-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+        }
+        
+        .list-btn {
+            background: rgba(49, 130, 206, 0.15);
+            border: 1px solid rgba(49, 130, 206, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .list-btn:hover {
+            background: rgba(49, 130, 206, 0.25);
+            border-color: rgba(49, 130, 206, 0.5);
+        }
+    </style>
+</head>
+<body class="dashboard-bg min-h-screen p-6 flex items-center justify-center">
+
+<div class="w-full max-w-4xl">
+    <!-- Header Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="stats-card p-4 rounded-xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-400 text-sm">Total Members</p>
+                    <p class="text-white text-2xl font-bold mt-1">{{ total_members|length }}</p>
+                </div>
+                <div class="h-12 w-12 rounded-full bg-gym-highlight/20 flex items-center justify-center">
+                    <i class="fas fa-users text-gym-highlight"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats-card p-4 rounded-xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-400 text-sm">Available Trainers</p>
+                    <p class="text-white text-2xl font-bold mt-1">{{ total_trainers|length }}</p>
+                </div>
+                <div class="h-12 w-12 rounded-full bg-gym-accent/20 flex items-center justify-center">
+                    <i class="fas fa-dumbbell text-gym-accent"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats-card p-4 rounded-xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-400 text-sm">Available for Assignment</p>
+                    <p class="text-white text-2xl font-bold mt-1">{{ total_members|length|add:total_trainers|length }}</p>
+                </div>
+                <div class="h-12 w-12 rounded-full bg-gym-success/20 flex items-center justify-center">
+                    <i class="fas fa-link text-gym-success"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card rounded-2xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-gym-primary via-gym-secondary to-gym-primary p-8 text-white">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2">Assign Trainer to Member</h1>
+                    <p class="text-gray-300 opacity-90">Connect members with their personal trainers</p>
+                </div>
+                <div class="h-16 w-16 rounded-full bg-gradient-to-br from-gym-accent to-orange-600 flex items-center justify-center border border-gym-accent/30">
+                    <i class="fas fa-handshake text-2xl text-white"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Content -->
+        <div class="p-8">
+            <form method="POST" class="space-y-8">
+                {% csrf_token %}
+
+                <!-- Select Member -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <label class="block text-gray-300 font-semibold">
+                            <i class="fas fa-user mr-2 text-gym-accent"></i>
+                            Select Member
+                        </label>
+                        <span class="text-xs text-gray-400">
+                            {{ total_members|length }} members available
+                        </span>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-user-circle text-gray-400"></i>
+                        </div>
+                        <select name="member_id" id="member" 
+                                class="form-select w-full pl-10 pr-4 py-3 rounded-lg outline-none appearance-none"
+                                required>
+                            <option value="" class="text-gray-400 bg-gym-primary">-- Select a Member --</option>
+                            {% for member in total_members %}
+                                <option value="{{ member.id }}" class="text-white bg-gym-primary hover:bg-gym-accent">
+                                    {{ member.name }} - {{ member.email }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                            <i class="fas fa-chevron-down text-gray-400"></i>
+                        </div>
+                    </div>
+                    <p class="mt-2 text-sm text-gray-400">Choose the member who needs a trainer</p>
+                </div>
+
+                <!-- Select Trainer -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <label class="block text-gray-300 font-semibold">
+                            <i class="fas fa-dumbbell mr-2 text-gym-accent"></i>
+                            Select Trainer
+                        </label>
+                        <span class="text-xs text-gray-400">
+                            {{ total_trainers|length }} trainers available
+                        </span>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-user-tie text-gray-400"></i>
+                        </div>
+                        <select name="trainer_id" id="trainer" 
+                                class="form-select w-full pl-10 pr-4 py-3 rounded-lg outline-none appearance-none"
+                                required>
+                            <option value="" class="text-gray-400 bg-gym-primary">-- Select a Trainer --</option>
+                            {% for trainer in total_trainers %}
+                                <option value="{{ trainer.id }}" class="text-white bg-gym-primary">
+                                    {{ trainer.name }} - {{ trainer.email }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                            <i class="fas fa-chevron-down text-gray-400"></i>
+                        </div>
+                    </div>
+                    <p class="mt-2 text-sm text-gray-400">Choose the trainer to assign</p>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="submit" 
+                            class="btn-primary text-white font-semibold py-3 px-6 rounded-lg hover-scale focus:outline-none flex-1">
+                        <i class="fas fa-link mr-2"></i>
+                        Assign Trainer
+                    </button>
+                    <a href="/trainer-member-list" 
+                       class="list-btn text-white font-semibold py-3 px-6 rounded-lg hover-scale focus:outline-none flex-1 text-center">
+                        <i class="fas fa-list mr-2"></i>
+                        View Assignments
+                    </a>
+                </div>
+            </form>
+
+            <!-- Preview Section -->
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="stats-card p-4 rounded-xl">
+                    <h3 class="text-white font-semibold mb-3 flex items-center">
+                        <i class="fas fa-info-circle mr-2 text-gym-highlight"></i>
+                        Selected Member
+                    </h3>
+                    <div id="member-preview" class="text-gray-400 text-sm">
+                        <i class="fas fa-user-clock text-gray-500 mr-2"></i>
+                        No member selected yet
+                    </div>
+                </div>
+                
+                <div class="stats-card p-4 rounded-xl">
+                    <h3 class="text-white font-semibold mb-3 flex items-center">
+                        <i class="fas fa-info-circle mr-2 text-gym-highlight"></i>
+                        Selected Trainer
+                    </h3>
+                    <div id="trainer-preview" class="text-gray-400 text-sm">
+                        <i class="fas fa-user-clock text-gray-500 mr-2"></i>
+                        No trainer selected yet
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="mt-8 pt-6 border-t border-gray-700/50">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-lightbulb text-yellow-500 text-lg"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-gray-400">
+                            <span class="font-semibold text-gray-300">Tip:</span> 
+                            Consider the member's fitness goals and the trainer's specialization when making assignments. 
+                            Personal trainers can be reassigned at any time.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center mt-8">
+        <p class="text-sm text-gray-500">
+            <i class="fas fa-shield mr-1 text-gym-highlight"></i>
+            Trainer assignments are effective immediately upon submission
+        </p>
+        <p class="text-xs text-gray-600 mt-2">
+            EliteFit Gym Management System © 2024
+        </p>
+    </div>
+</div>
+
+<script>
+    // Live preview of selected member and trainer
+    document.addEventListener('DOMContentLoaded', function() {
+        const memberSelect = document.getElementById('member');
+        const trainerSelect = document.getElementById('trainer');
+        const memberPreview = document.getElementById('member-preview');
+        const trainerPreview = document.getElementById('trainer-preview');
+        
+        // Member selection preview
+        memberSelect.addEventListener('change', function() {
+            if (this.value) {
+                const selectedOption = this.options[this.selectedIndex];
+                const memberText = selectedOption.text;
+                
+                memberPreview.innerHTML = `
+                    <div class="flex items-center">
+                        <div class="h-10 w-10 rounded-full bg-gym-highlight/20 flex items-center justify-center mr-3">
+                            <i class="fas fa-user text-gym-highlight"></i>
+                        </div>
+                        <div>
+                            <p class="text-white font-medium">${memberText}</p>
+                            <p class="text-gray-400 text-xs">Ready for trainer assignment</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                memberPreview.innerHTML = '<i class="fas fa-user-clock text-gray-500 mr-2"></i> No member selected yet';
+            }
+        });
+        
+        // Trainer selection preview
+        trainerSelect.addEventListener('change', function() {
+            if (this.value) {
+                const selectedOption = this.options[this.selectedIndex];
+                const trainerText = selectedOption.text;
+                
+                trainerPreview.innerHTML = `
+                    <div class="flex items-center">
+                        <div class="h-10 w-10 rounded-full bg-gym-accent/20 flex items-center justify-center mr-3">
+                            <i class="fas fa-dumbbell text-gym-accent"></i>
+                        </div>
+                        <div>
+                            <p class="text-white font-medium">${trainerText}</p>
+                            <p class="text-gray-400 text-xs">Available for assignment</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                trainerPreview.innerHTML = '<i class="fas fa-user-clock text-gray-500 mr-2"></i> No trainer selected yet';
+            }
+        });
+        
+        // Form submission confirmation
+        const form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const memberValue = memberSelect.value;
+                const trainerValue = trainerSelect.value;
+                
+                if (!memberValue || !trainerValue) {
+                    alert('Please select both a member and a trainer before submitting.');
+                    e.preventDefault();
+                    return;
+                }
+                
+                const memberName = memberSelect.options[memberSelect.selectedIndex].text;
+                const trainerName = trainerSelect.options[trainerSelect.selectedIndex].text;
+                
+                const confirmation = confirm(`Confirm Trainer Assignment:\n\nMember: ${memberName}\nTrainer: ${trainerName}\n\nAre you sure you want to assign this trainer?`);
+                
+                if (!confirmation) {
+                    e.preventDefault();
+                }
+            });
+        }
+        
+        
+    });
+</script>
+</body>
+</html>

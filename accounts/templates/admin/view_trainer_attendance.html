@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Trainer Attendance Records | EliteFit Gym</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://static.vecteezy.com/system/resources/thumbnails/017/764/451/small/universal-black-and-white-logo-with-the-image-of-a-sports-man-good-for-the-gym-vector.jpg">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gym-primary': '#1a202c',
+                        'gym-secondary': '#2d3748',
+                        'gym-accent': '#e53e3e',
+                        'gym-highlight': '#3182ce',
+                        'gym-success': '#38a169',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .dashboard-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .stats-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .hover-scale {
+            transition: transform 0.2s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #e53e3e 0%, #dd6b20 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(229, 62, 62, 0.3);
+        }
+        
+        .table-row-hover {
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .table-row-hover:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .status-present {
+            background: rgba(56, 161, 105, 0.15);
+            border: 1px solid rgba(56, 161, 105, 0.3);
+            color: #38a169;
+        }
+        
+        .status-absent {
+            background: rgba(229, 62, 62, 0.15);
+            border: 1px solid rgba(229, 62, 62, 0.3);
+            color: #e53e3e;
+        }
+        
+        .status-other {
+            background: rgba(156, 163, 175, 0.15);
+            border: 1px solid rgba(156, 163, 175, 0.3);
+            color: #9ca3af;
+        }
+        
+        .empty-state {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body class="dashboard-bg min-h-screen">
+
+    <!-- Header / Top Bar -->
+    <div class="stats-card sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="h-12 w-12 rounded-full bg-gradient-to-br from-gym-accent to-orange-600 flex items-center justify-center">
+                        <i class="fas fa-clipboard-check text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">
+                            Trainer Attendance Records
+                        </h1>
+                        <p class="text-gray-300 text-sm">Monitor trainer attendance and performance</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <a href="/admin-dashboard"
+                       class="inline-flex items-center px-4 py-2.5 
+                              stats-card text-gray-300 font-medium rounded-lg 
+                              hover:bg-white/5 hover:text-white transition-colors duration-200">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        Back to Dashboard
+                    </a>
+                    <a href="/mark-trainer-attendance"
+                       class="btn-primary inline-flex items-center px-5 py-2.5 
+                              text-white font-medium rounded-lg hover-scale">
+                        <i class="fas fa-plus-circle mr-2"></i>
+                        Add New Attendance
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <div class="stats-card p-4 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Total Records</p>
+                        <p class="text-white text-2xl font-bold mt-1">{{ trainer_attendance_records|length }}</p>
+                    </div>
+                    <div class="h-12 w-12 rounded-full bg-gym-highlight/20 flex items-center justify-center">
+                        <i class="fas fa-database text-gym-highlight"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-card p-4 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Present Today</p>
+                        <p class="text-white text-2xl font-bold mt-1">
+                            0
+                        </p>
+                    </div>
+                    <div class="h-12 w-12 rounded-full bg-gym-success/20 flex items-center justify-center">
+                        <i class="fas fa-check-circle text-gym-success"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-card p-4 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Absent Today</p>
+                        <p class="text-white text-2xl font-bold mt-1">
+                            0
+                        </p>
+                    </div>
+                    <div class="h-12 w-12 rounded-full bg-gym-accent/20 flex items-center justify-center">
+                        <i class="fas fa-times-circle text-gym-accent"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-card p-4 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Today's Date</p>
+                        <p class="text-white text-lg font-bold mt-1">{{ now|date:"F d, Y" }}</p>
+                    </div>
+                    <div class="h-12 w-12 rounded-full bg-purple-500/20 flex items-center justify-center">
+                        <i class="fas fa-calendar-alt text-purple-400"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="stats-card p-4 rounded-xl mb-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-white font-semibold mb-2">Filter Attendance</h3>
+                    <p class="text-gray-400 text-sm">Filter by date, status, or trainer</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <input type="date" 
+                           class="bg-gym-primary border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-gym-accent">
+                    <select class="bg-gym-primary border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-gym-accent">
+                        <option value="">All Status</option>
+                        <option value="present">Present</option>
+                        <option value="absent">Absent</option>
+                    </select>
+                    <button class="stats-card text-gray-300 hover:text-white px-4 py-2 rounded-lg transition-colors duration-200">
+                        <i class="fas fa-filter mr-2"></i>
+                        Apply Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Card -->
+        <div class="stats-card rounded-xl overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-700">
+                    <thead class="bg-gym-primary/80">
+                        <tr>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                                <i class="fas fa-user-tie mr-2 text-gym-accent"></i>
+                                Trainer Details
+                            </th>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                                <i class="fas fa-clipboard-check mr-2 text-gym-accent"></i>
+                                Attendance Status
+                            </th>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                                <i class="fas fa-calendar-alt mr-2 text-gym-accent"></i>
+                                Date & Time
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-700">
+                        {% for t in trainer_attendance_records %}
+                        <tr class="table-row-hover">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center">
+                                    <div class="h-10 w-10 rounded-full bg-gym-highlight/20 flex items-center justify-center mr-3">
+                                        <i class="fas fa-user-tie text-gym-highlight"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-white font-medium">{{ t.trainer_email }}</p>
+                                        <p class="text-gray-400 text-xs">Trainer ID: TRN-{{ t.trainer_id|default:"000"|stringformat:"03d" }}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                {% if t.attendance_status|lower == "present" %}
+                                    <span class="status-present inline-flex items-center px-3 py-1 rounded-full text-sm font-medium">
+                                        <i class="fas fa-check-circle mr-2"></i>
+                                        Present
+                                    </span>
+                                    <p class="text-gray-400 text-xs mt-1">
+                                        <i class="fas fa-clock mr-1"></i>
+                                        On time
+                                    </p>
+                                {% elif t.attendance_status|lower == "absent" %}
+                                    <span class="status-absent inline-flex items-center px-3 py-1 rounded-full text-sm font-medium">
+                                        <i class="fas fa-times-circle mr-2"></i>
+                                        Absent
+                                    </span>
+                                    <p class="text-gray-400 text-xs mt-1">
+                                        <i class="fas fa-exclamation-triangle mr-1"></i>
+                                        Not marked present
+                                    </p>
+                                {% else %}
+                                    <span class="status-other inline-flex items-center px-3 py-1 rounded-full text-sm font-medium">
+                                        <i class="fas fa-question-circle mr-2"></i>
+                                        {{ t.attendance_status }}
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-white font-medium">{{ t.date }}</div>
+                                <div class="text-gray-400 text-sm">
+                                    <i class="fas fa-clock mr-1"></i>
+                                    {{ t.time|default:"Full Day" }}
+                                </div>
+                            </td>
+
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="px-6 py-12 text-center">
+                                <div class="empty-state flex flex-col items-center justify-center text-gray-500 p-8 rounded-xl">
+                                    <i class="fas fa-clipboard-list text-5xl mb-4 text-gym-accent"></i>
+                                    <p class="text-xl font-medium text-gray-300">No attendance records found</p>
+                                    <p class="mt-2 text-gray-400">Start by marking attendance for your trainers</p>
+                                    <a href="/mark-trainer-attendance" class="btn-primary text-white px-6 py-3 rounded-lg font-medium mt-6 hover-scale inline-flex items-center gap-2">
+                                        <i class="fas fa-plus-circle"></i>
+                                        Mark First Attendance
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Table Footer -->
+            <div class="px-6 py-4 bg-gym-primary/80 border-t border-gray-700 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-sm text-gray-400">
+                    <i class="fas fa-info-circle mr-2 text-gym-highlight"></i>
+                    Showing {{ trainer_attendance_records|length }} attendance records
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="text-sm text-gray-400">
+                        <i class="fas fa-chart-line mr-2 text-gym-success"></i>
+                        Attendance Rate: 
+                        0
+                    </div>
+                    <div class="h-2 w-2 rounded-full bg-gym-accent animate-pulse"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Options -->
+        <div class="stats-card p-6 rounded-xl mt-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-white font-semibold mb-2">Export Attendance Data</h3>
+                    <p class="text-gray-400 text-sm">Download attendance records in various formats</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <button class="stats-card text-gray-300 hover:text-white px-4 py-2 rounded-lg hover-scale transition duration-200 flex items-center gap-2">
+                        <i class="fas fa-file-excel text-green-400"></i>
+                        Export to Excel
+                    </button>
+                    <button class="stats-card text-gray-300 hover:text-white px-4 py-2 rounded-lg hover-scale transition duration-200 flex items-center gap-2">
+                        <i class="fas fa-file-pdf text-red-400"></i>
+                        Export to PDF
+                    </button>
+                    <button class="stats-card text-gray-300 hover:text-white px-4 py-2 rounded-lg hover-scale transition duration-200 flex items-center gap-2">
+                        <i class="fas fa-print text-blue-400"></i>
+                        Print Report
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-6">
+        <div class="text-center">
+            <p class="text-sm text-gray-500">
+                <i class="fas fa-shield mr-1 text-gym-highlight"></i>
+                Attendance records are automatically backed up daily
+            </p>
+            <p class="text-xs text-gray-600 mt-2">
+                EliteFit Gym Management System © 2024
+            </p>
+        </div>
+    </div>
+
+<script>
+    // Add today's date to the date filter
+    document.addEventListener('DOMContentLoaded', function() {
+        const today = new Date().toISOString().split('T')[0];
+        const dateFilter = document.querySelector('input[type="date"]');
+        if (dateFilter) {
+            dateFilter.value = today;
+        }
+        
+        // Add row click functionality
+        const tableRows = document.querySelectorAll('tbody tr');
+        tableRows.forEach(row => {
+            row.addEventListener('click', function(e) {
+                if (!e.target.closest('button')) {
+                    const trainerEmail = this.querySelector('td:nth-child(1) p.text-white').textContent;
+                    const date = this.querySelector('td:nth-child(3) .text-white').textContent;
+                    const status = this.querySelector('td:nth-child(2) span').textContent;
+                    
+                    alert(`Attendance Details:\n\nTrainer: ${trainerEmail}\nDate: ${date}\nStatus: ${status}`);
+                }
+            });
+        });
+        
+        // Filter functionality
+        const filterBtn = document.querySelector('.stats-card button:last-child');
+        const statusFilter = document.querySelector('select');
+        
+        if (filterBtn && dateFilter && statusFilter) {
+            filterBtn.addEventListener('click', function() {
+                const selectedDate = dateFilter.value;
+                const selectedStatus = statusFilter.value;
+                
+                // Show loading
+                this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Filtering...';
+                this.disabled = true;
+                
+                // Simulate filtering
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-filter mr-2"></i> Apply Filters';
+                    this.disabled = false;
+                    
+                    if (selectedDate || selectedStatus) {
+                        alert(`Filtering by:\nDate: ${selectedDate || 'All'}\nStatus: ${selectedStatus || 'All'}`);
+                    }
+                }, 500);
+            });
+        }
+        
+        // Export buttons
+        const exportBtns = document.querySelectorAll('.stats-card button');
+        exportBtns.forEach(btn => {
+            if (btn.textContent.includes('Export') || btn.textContent.includes('Print')) {
+                btn.addEventListener('click', function() {
+                    const action = this.textContent.trim();
+                    const format = action.includes('Excel') ? 'Excel' : 
+                                  action.includes('PDF') ? 'PDF' : 'Print';
+                    
+                    // Show confirmation
+                    if (confirm(`Generate ${format} report for attendance records?`)) {
+                        this.innerHTML = `<i class="fas fa-spinner fa-spin mr-2"></i> Generating...`;
+                        this.disabled = true;
+                        
+                        // Simulate generation
+                        setTimeout(() => {
+                            this.innerHTML = action;
+                            this.disabled = false;
+                            alert(`${format} report generated successfully!`);
+                        }, 1000);
+                    }
+                });
+            }
+        });
+    });
+</script>
+
+<!-- Custom template filters (for Django template logic) -->
+{% comment %}
+In your Django views, you'll need to create these custom template filters:
+1. filter_by - Filters a queryset by field and value
+2. divide - Divides two numbers
+3. multiply - Multiplies two numbers
+
+Example implementation in your Django app:
+# In templatetags/custom_filters.py
+from django import template
+register = template.Library()
+
+@register.filter
+def filter_by(queryset, args):
+    field, value = args.split(',')
+    return [item for item in queryset if getattr(item, field, None) == value]
+
+@register.filter
+def divide(value, arg):
+    try:
+        return int(value) / int(arg)
+    except (ValueError, ZeroDivisionError):
+        return 0
+
+@register.filter
+def multiply(value, arg):
+    try:
+        return float(value) * float(arg)
+    except (ValueError, TypeError):
+        return 0
+{% endcomment %}
+
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us | EliteFit Gym</title>
+    <link rel="icon" type="image/png" href="https://static.vecteezy.com/system/resources/thumbnails/017/764/451/small/universal-black-and-white-logo-with-the-image-of-a-sports-man-good-for-the-gym-vector.jpg">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            margin: 0;
+            padding: 30px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 36px;
+            font-weight: bold;
+            border-bottom: 2px solid rgba(229, 62, 62, 0.5);
+            padding-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .contact-info {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 40px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-info:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .info-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(229, 62, 62, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 20px;
+            color: #e53e3e;
+        }
+        
+        .info-content h3 {
+            margin: 0 0 5px 0;
+            color: white;
+            font-size: 18px;
+        }
+        
+        .info-content p {
+            margin: 0;
+            color: #cbd5e0;
+            font-size: 16px;
+        }
+        
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-form:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            color: #e2e8f0;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: rgba(229, 62, 62, 0.5);
+            box-shadow: 0 0 0 2px rgba(229, 62, 62, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        button[type="submit"] {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(90deg, #e53e3e 0%, #dd6b20 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+        
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(229, 62, 62, 0.3);
+        }
+        
+        .back-link {
+            display: block;
+            text-align: center;
+            color: #a0aec0;
+            text-decoration: none;
+            margin-top: 30px;
+            padding: 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contact Us</h1>
+        
+        <div class="contact-info">
+            <div class="info-item">
+                <div class="icon">📍</div>
+                <div class="info-content">
+                    <h3>Visit Our Gym</h3>
+                    <p>123 Fitness Street, Gym District<br>Karachi, Pakistan</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="icon">📞</div>
+                <div class="info-content">
+                    <h3>Call Us</h3>
+                    <p>+92 300 1234567<br>Monday - Friday: 6 AM - 11 PM</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="icon">✉️</div>
+                <div class="info-content">
+                    <h3>Email Us</h3>
+                    <p>info@elitefitgym.com<br>support@elitefitgym.com</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-form">
+            <h2 style="color: white; text-align: center; margin-bottom: 30px; font-size: 24px;">Send Us a Message</h2>
+            
+            <form method="POST">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Your Email</label>
+                    <input type="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" name="subject" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Your Message</label>
+                    <textarea name="message" required></textarea>
+                </div>
+                
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+        
+        <a href='/' class="back-link">← Back to Home</a>
+    </div>
+</body>
+</html>

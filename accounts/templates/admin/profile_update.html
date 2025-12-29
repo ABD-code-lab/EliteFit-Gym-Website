@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Profile | Account Settings - EliteFit Gym</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://static.vecteezy.com/system/resources/thumbnails/017/764/451/small/universal-black-and-white-logo-with-the-image-of-a-sports-man-good-for-the-gym-vector.jpg">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gym-primary': '#1a202c',
+                        'gym-secondary': '#2d3748',
+                        'gym-accent': '#e53e3e',
+                        'gym-highlight': '#3182ce',
+                        'gym-success': '#38a169',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .hover-scale {
+            transition: transform 0.2s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: translateY(-2px);
+        }
+        
+        .form-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .profile-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .profile-card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .btn-update {
+            background: linear-gradient(90deg, #e53e3e 0%, #dd6b20 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-update:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(229, 62, 62, 0.3);
+        }
+        
+        .btn-cancel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .info-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .info-box:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .form-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: rgba(229, 62, 62, 0.5);
+            box-shadow: 0 0 0 2px rgba(229, 62, 62, 0.2);
+        }
+    </style>
+</head>
+<body class="form-bg min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full">
+        <!-- Card Container -->
+        <div class="profile-card rounded-2xl overflow-hidden">
+            <!-- Header Section -->
+            <div class="bg-gradient-to-r from-gym-primary via-gym-secondary to-gym-primary p-8 text-white">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-3xl font-bold mb-2">Update Profile</h1>
+                        <p class="text-gray-300 opacity-90">Manage your account information and security</p>
+                    </div>
+                    <div class="h-16 w-16 rounded-full bg-gradient-to-br from-gym-accent to-orange-600 flex items-center justify-center border border-gym-accent/30">
+                        <i class="fas fa-user-cog text-2xl text-white"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Section -->
+            {% if messages %}
+            <div class="px-8 pt-6">
+                {% for message in messages %}
+                <div class="mb-4 p-4 rounded-lg border {% if message.tags == 'success' %}bg-gym-success/20 border-gym-success/50 text-green-300{% else %}bg-red-900/20 border-red-700/50 text-red-300{% endif %}">
+                    <div class="flex items-center">
+                        <i class="fas {% if message.tags == 'success' %}fa-check-circle{% else %}fa-exclamation-circle{% endif %} mr-3 text-lg"></i>
+                        <div>
+                            <p class="font-medium">{{ message }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Form Section -->
+            <div class="p-8">
+                <form method="POST" class="space-y-6">
+                    {% csrf_token %}
+                    
+                    <!-- Email Field -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-2">
+                            <i class="fas fa-envelope mr-2 text-gym-accent"></i>
+                            Email Address
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-at text-gray-400"></i>
+                            </div>
+                            <input 
+                                type="email" 
+                                name="email" 
+                                value="{{ user.email }}"
+                                required
+                                readonly
+                                class="form-input w-full pl-10 pr-4 py-3 rounded-lg text-white placeholder-gray-500 transition duration-200"
+                                placeholder="Enter your email address"
+                            >
+                        </div>
+                        <p class="mt-2 text-sm text-gray-400">Your email will be used for account notifications</p>
+                    </div>
+
+                    <!-- New Password Field -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-2">
+                            <i class="fas fa-lock mr-2 text-gym-accent"></i>
+                            New Password
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-key text-gray-400"></i>
+                            </div>
+                            <input 
+                                type="password" 
+                                name="password"
+                                id="password"
+                                class="form-input w-full pl-10 pr-10 py-3 rounded-lg text-white placeholder-gray-500 transition duration-200"
+                                placeholder="Enter new password (optional)"
+                            >
+                            <button 
+                                type="button" 
+                                class="absolute inset-y-0 right-0 pr-3 flex items-center"
+                                onclick="togglePasswordVisibility('password')"
+                            >
+                                <i class="fas fa-eye text-gray-400 hover:text-gray-200"></i>
+                            </button>
+                        </div>
+                        <p class="mt-2 text-sm text-gray-400">Leave blank to keep current password</p>
+                    </div>
+
+                    <!-- Confirm Password Field -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-2">
+                            <i class="fas fa-lock mr-2 text-gym-accent"></i>
+                            Confirm Password
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-key text-gray-400"></i>
+                            </div>
+                            <input 
+                                type="password" 
+                                name="password2"
+                                id="password2"
+                                class="form-input w-full pl-10 pr-10 py-3 rounded-lg text-white placeholder-gray-500 transition duration-200"
+                                placeholder="Confirm new password"
+                            >
+                            <button 
+                                type="button" 
+                                class="absolute inset-y-0 right-0 pr-3 flex items-center"
+                                onclick="togglePasswordVisibility('password2')"
+                            >
+                                <i class="fas fa-eye text-gray-400 hover:text-gray-200"></i>
+                            </button>
+                        </div>
+                        <p class="mt-2 text-sm text-gray-400">Re-enter the password to confirm</p>
+                    </div>
+
+                    <!-- Password Requirements -->
+                    <div class="info-box p-4 rounded-lg">
+                        <h3 class="text-sm font-semibold text-gray-300 mb-2">
+                            <i class="fas fa-shield-alt mr-2 text-gym-highlight"></i>
+                            Password Requirements
+                        </h3>
+                        <ul class="text-sm text-gray-400 space-y-1">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-gym-success mr-2"></i>
+                                Minimum 8 characters
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-gym-success mr-2"></i>
+                                Include letters and numbers
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-gym-success mr-2"></i>
+                                Case sensitive
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <button 
+                            type="submit" 
+                            class="btn-update flex-1 text-white font-semibold py-3 px-6 rounded-lg hover-scale focus:outline-none"
+                        >
+                            <i class="fas fa-save mr-2"></i>
+                            Update Profile
+                        </button>
+                        <a 
+                            href="#" 
+                            class="btn-cancel flex-1 text-gray-300 font-semibold py-3 px-6 rounded-lg text-center hover-scale focus:outline-none"
+                        >
+                            <i class="fas fa-times mr-2"></i>
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+
+                <!-- Additional Info -->
+                <div class="mt-8 pt-6 border-t border-gray-700/50">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-info-circle text-gym-highlight text-lg"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm text-gray-400">
+                                <span class="font-semibold text-gray-300">Note:</span> 
+                                Profile updates may take a few moments to reflect across all systems. 
+                                You will receive a confirmation email at your updated address.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-6">
+            <p class="text-sm text-gray-500">
+                <i class="fas fa-shield mr-1 text-gym-highlight"></i>
+                Your information is secured with 256-bit SSL encryption
+            </p>
+            <p class="text-xs text-gray-600 mt-2">
+                EliteFit Gym Management System © 2024
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Toggle password visibility
+        function togglePasswordVisibility(inputId) {
+            const input = document.getElementById(inputId);
+            const icon = input.parentNode.querySelector('button i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fas fa-eye-slash text-gym-highlight';
+            } else {
+                input.type = 'password';
+                icon.className = 'fas fa-eye text-gray-400 hover:text-gray-200';
+            }
+        }
+
+        // Password strength indicator
+        function checkPasswordStrength(password) {
+            const strength = {
+                0: "Very Weak",
+                1: "Weak",
+                2: "Fair",
+                3: "Good",
+                4: "Strong"
+            };
+            
+            let score = 0;
+            if (password.length >= 8) score++;
+            if (/[A-Z]/.test(password)) score++;
+            if (/[0-9]/.test(password)) score++;
+            if (/[^A-Za-z0-9]/.test(password)) score++;
+            
+            return strength[Math.min(score, 4)];
+        }
+
+        // Real-time password validation
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordInput = document.getElementById('password');
+            const confirmInput = document.getElementById('password2');
+            
+            if (passwordInput) {
+                passwordInput.addEventListener('input', function() {
+                    if (this.value.length > 0) {
+                        const strength = checkPasswordStrength(this.value);
+                        console.log('Password strength:', strength);
+                        // Add visual indicator
+                        const strengthColors = {
+                            "Very Weak": "text-red-500",
+                            "Weak": "text-orange-500",
+                            "Fair": "text-yellow-500",
+                            "Good": "text-green-400",
+                            "Strong": "text-gym-success"
+                        };
+                        
+                        // You could show this strength somewhere on the page
+                        const strengthDisplay = document.createElement('div');
+                        strengthDisplay.className = `text-xs mt-1 ${strengthColors[strength]}`;
+                        strengthDisplay.innerHTML = `Strength: ${strength}`;
+                        
+                        // Remove previous strength indicator if exists
+                        const prevIndicator = this.parentNode.querySelector('.strength-indicator');
+                        if (prevIndicator) prevIndicator.remove();
+                        
+                        strengthDisplay.classList.add('strength-indicator');
+                        this.parentNode.appendChild(strengthDisplay);
+                    } else {
+                        const prevIndicator = this.parentNode.querySelector('.strength-indicator');
+                        if (prevIndicator) prevIndicator.remove();
+                    }
+                });
+            }
+            
+            // Confirm password validation
+            if (confirmInput) {
+                confirmInput.addEventListener('input', function() {
+                    const password = passwordInput.value;
+                    const confirm = this.value;
+                    
+                    if (confirm.length > 0 && password.length > 0) {
+                        if (password !== confirm) {
+                            this.classList.add('border-red-500');
+                            this.classList.remove('border-green-500');
+                            
+                            // Show error message
+                            const errorMsg = document.createElement('div');
+                            errorMsg.className = 'text-xs text-red-400 mt-1';
+                            errorMsg.innerHTML = 'Passwords do not match';
+                            
+                            // Remove previous error if exists
+                            const prevError = this.parentNode.querySelector('.match-error');
+                            if (prevError) prevError.remove();
+                            
+                            errorMsg.classList.add('match-error');
+                            this.parentNode.appendChild(errorMsg);
+                        } else {
+                            this.classList.remove('border-red-500');
+                            this.classList.add('border-green-500');
+                            
+                            // Remove error message if exists
+                            const prevError = this.parentNode.querySelector('.match-error');
+                            if (prevError) prevError.remove();
+                            
+                            // Show success message
+                            const successMsg = document.createElement('div');
+                            successMsg.className = 'text-xs text-gym-success mt-1';
+                            successMsg.innerHTML = 'Passwords match ✓';
+                            
+                            // Remove previous success if exists
+                            const prevSuccess = this.parentNode.querySelector('.match-success');
+                            if (prevSuccess) prevSuccess.remove();
+                            
+                            successMsg.classList.add('match-success');
+                            this.parentNode.appendChild(successMsg);
+                        }
+                    } else {
+                        this.classList.remove('border-red-500', 'border-green-500');
+                        const prevError = this.parentNode.querySelector('.match-error');
+                        if (prevError) prevError.remove();
+                        const prevSuccess = this.parentNode.querySelector('.match-success');
+                        if (prevSuccess) prevSuccess.remove();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

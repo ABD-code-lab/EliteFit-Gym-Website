@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Workout Plans | EliteFit Gym</title>
+    <link rel="icon" type="image/png" href="https://static.vecteezy.com/system/resources/thumbnails/017/764/451/small/universal-black-and-white-logo-with-the-image-of-a-sports-man-good-for-the-gym-vector.jpg">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            margin: 0;
+            padding: 30px;
+            min-height: 100vh;
+        }
+        
+        .back-link {
+            display: inline-block;
+            color: #a0aec0;
+            text-decoration: none;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(229, 62, 62, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        h2 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 28px;
+            font-weight: bold;
+            border-bottom: 2px solid rgba(229, 62, 62, 0.5);
+            padding-bottom: 10px;
+        }
+        
+        .form-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-container:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        label {
+            display: block;
+            color: #e2e8f0;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+        }
+        
+        select {
+            padding-right: 40px;
+            background: rgba(255, 255, 255, 0.03) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E") no-repeat right 15px center;
+            background-size: 12px;
+        }
+        
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: rgba(229, 62, 62, 0.5);
+            box-shadow: 0 0 0 2px rgba(229, 62, 62, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        select option {
+            background: #1a202c;
+            color: white;
+        }
+        
+        button[type="submit"] {
+            padding: 14px 25px;
+            background: linear-gradient(90deg, #e53e3e 0%, #dd6b20 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(229, 62, 62, 0.3);
+        }
+        
+        hr {
+            border: none;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 40px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: rgba(229, 62, 62, 0.2);
+            color: white;
+            padding: 16px 15px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            font-size: 14px;
+            border-bottom: 2px solid rgba(229, 62, 62, 0.3);
+        }
+        
+        td {
+            padding: 14px 15px;
+            color: #e2e8f0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        
+        tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        .empty-message {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            text-align: center;
+            border-radius: 8px;
+            color: #a0aec0;
+            font-style: italic;
+            margin-top: 20px;
+        }
+        
+        .plan-type {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .type-beginner { background: rgba(49, 130, 206, 0.2); color: #4299e1; }
+        .type-fat_loss { background: rgba(56, 161, 105, 0.2); color: #38a169; }
+        .type-muscle_gain { background: rgba(214, 158, 46, 0.2); color: #d69e2e; }
+        .type-strength { background: rgba(197, 48, 48, 0.2); color: #c53030; }
+        .type-full_body { background: rgba(102, 51, 153, 0.2); color: #805ad5; }
+        .type-advanced { background: rgba(237, 137, 54, 0.2); color: #ed8936; }
+        
+        .footer-link {
+            display: inline-block;
+            color: #a0aec0;
+            text-decoration: none;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .footer-link:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(229, 62, 62, 0.3);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<a href='/trainer-dashboard' class="back-link">← Back to Dashboard</a>
+
+<div class="form-container">
+    <h2>Create Workout Plan</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Trainer Name</label>
+        <input type="text" name="trainer" required>
+
+        <label>Member Name</label>
+        <input type="text" name="member" required>
+
+        <label>Plan Type</label>
+        <select name="plan_type" required>
+            <option value="">-- Select Plan --</option>
+            <option value="beginner">Beginner</option>
+            <option value="fat_loss">Fat Loss</option>
+            <option value="muscle_gain">Muscle Gain</option>
+            <option value="strength">Strength</option>
+            <option value="full_body">Full Body</option>
+            <option value="advanced">Advanced</option>
+        </select>
+
+        <label>Duration (Weeks)</label>
+        <input type="number" name="duration_weeks" required>
+
+        <label>Goal</label>
+        <textarea name="goal" required></textarea>
+
+        <label>Notes</label>
+        <textarea name="notes"></textarea>
+
+        <button type="submit">Create Plan</button>
+    </form>
+</div>
+
+<hr>
+
+<h2>Workout Plan List</h2>
+
+{% if plans %}
+<table>
+    <tr>
+        <th>#</th>
+        <th>Trainer</th>
+        <th>Member</th>
+        <th>Type</th>
+        <th>Duration</th>
+        <th>Goal</th>
+        <th>Date</th>
+    </tr>
+
+    {% for plan in plans %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ plan.trainer }}</td>
+        <td>{{ plan.member }}</td>
+        <td>
+            <span class="plan-type type-{{ plan.plan_type }}">
+                {{ plan.get_plan_type_display }}
+            </span>
+        </td>
+        <td>{{ plan.duration_weeks }} weeks</td>
+        <td>{{ plan.goal }}</td>
+        <td>{{ plan.created_at }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<div class="empty-message">
+    No workout plans found.
+</div>
+{% endif %}
+
+<a href='/trainer-dashboard' class="footer-link">← Back to Dashboard</a>
+
+</body>
+</html>

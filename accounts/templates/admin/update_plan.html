@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Plan | EliteFit Gym</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://static.vecteezy.com/system/resources/thumbnails/017/764/451/small/universal-black-and-white-logo-with-the-image-of-a-sports-man-good-for-the-gym-vector.jpg">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gym-primary': '#1a202c',
+                        'gym-secondary': '#2d3748',
+                        'gym-accent': '#e53e3e',
+                        'gym-highlight': '#3182ce',
+                        'gym-success': '#38a169',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .dashboard-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .form-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .form-card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .hover-scale {
+            transition: transform 0.2s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-update {
+            background: linear-gradient(90deg, #e53e3e 0%, #dd6b20 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-update:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(229, 62, 62, 0.3);
+        }
+        
+        .form-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: rgba(229, 62, 62, 0.5);
+            box-shadow: 0 0 0 2px rgba(229, 62, 62, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .back-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .plan-info-card {
+            background: rgba(49, 130, 206, 0.1);
+            border: 1px solid rgba(49, 130, 206, 0.2);
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body class="dashboard-bg min-h-screen p-6 flex items-center justify-center">
+
+<div class="w-full max-w-2xl">
+    <!-- Back Button -->
+    <div class="mb-6">
+        <a href="{% url 'list_plans' %}" class="back-btn text-gray-300 hover:text-white hover-scale inline-flex items-center gap-2 px-4 py-2 rounded-lg transition duration-200">
+            <i class="fas fa-arrow-left"></i>
+            Back to Plan List
+        </a>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card rounded-2xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-gym-primary via-gym-secondary to-gym-primary p-8 text-white">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2">Update Membership Plan</h1>
+                    <p class="text-gray-300 opacity-90">Modify existing plan details</p>
+                </div>
+                <div class="h-16 w-16 rounded-full bg-gradient-to-br from-gym-accent to-orange-600 flex items-center justify-center border border-gym-accent/30">
+                    <i class="fas fa-edit text-2xl text-white"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Plan Info -->
+        <div class="px-8 pt-6">
+            <div class="plan-info-card p-4 rounded-lg mb-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-300 font-medium">Editing Plan:</p>
+                        <p class="text-white text-lg font-bold">{{ plan.plan_name }}</p>
+                        <p class="text-gray-400 text-sm mt-1">ID: #{{ plan.id }}</p>
+                    </div>
+                    <div class="h-12 w-12 rounded-full bg-gym-highlight/20 flex items-center justify-center">
+                        <i class="fas fa-crown text-gym-highlight"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Content -->
+        <div class="p-8">
+            <form method="POST" class="space-y-8">
+                {% csrf_token %}
+
+                <!-- Plan Name -->
+                <div>
+                    <label for="plan_name" class="block text-gray-300 font-semibold mb-3">
+                        <i class="fas fa-crown mr-2 text-gym-accent"></i>
+                        Plan Name:
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-id-card text-gray-400"></i>
+                        </div>
+                        <input type="text" 
+                               name="plan_name" 
+                               id="plan_name" 
+                               value="{{ plan.plan_name }}"
+                               required
+                               class="form-input w-full pl-10 pr-4 py-3 rounded-lg outline-none"
+                               placeholder="Enter plan name">
+                    </div>
+                    <p class="mt-2 text-sm text-gray-400">Update the name of your membership plan</p>
+                </div>
+
+                <!-- Plan Price -->
+                <div>
+                    <label for="plan_price" class="block text-gray-300 font-semibold mb-3">
+                        <i class="fas fa-tag mr-2 text-gym-accent"></i>
+                        Plan Price (PKR):
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-gray-400">₨</span>
+                        </div>
+                        <input type="number" 
+                               name="plan_price" 
+                               id="plan_price" 
+                               value="{{ plan.plan_price }}"
+                               required
+                               min="0"
+                               step="100"
+                               class="form-input w-full pl-10 pr-4 py-3 rounded-lg outline-none"
+                               placeholder="Enter monthly price">
+                    </div>
+                    <p class="mt-2 text-sm text-gray-400">Update the monthly subscription amount</p>
+                </div>
+
+                <!-- Manufacture Date -->
+                <div>
+                    <label for="manufacture_date" class="block text-gray-300 font-semibold mb-3">
+                        <i class="fas fa-calendar-plus mr-2 text-gym-accent"></i>
+                        Created Date:
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-calendar text-gray-400"></i>
+                        </div>
+                        <input type="date" 
+                               name="manufacture_date" 
+                               id="manufacture_date" 
+                               value="{{ plan.manufacture_date }}"
+                               required
+                               class="form-input w-full pl-10 pr-4 py-3 rounded-lg outline-none">
+                    </div>
+                    <p class="mt-2 text-sm text-gray-400">Original creation date (usually unchanged)</p>
+                </div>
+
+                <!-- Updated Date -->
+                <div>
+                    <label for="updated_date" class="block text-gray-300 font-semibold mb-3">
+                        <i class="fas fa-history mr-2 text-gym-accent"></i>
+                        Last Updated Date:
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-clock text-gray-400"></i>
+                        </div>
+                        <input type="date" 
+                               name="updated_date" 
+                               id="updated_date" 
+                               value="{{ plan.updated_date }}"
+                               required
+                               class="form-input w-full pl-10 pr-4 py-3 rounded-lg outline-none">
+                    </div>
+                    <p class="mt-2 text-sm text-gray-400">Set to today's date when making changes</p>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="submit" 
+                            class="btn-update text-white font-semibold py-3 px-6 rounded-lg hover-scale focus:outline-none flex-1">
+                        <i class="fas fa-save mr-2"></i>
+                        Update Plan
+                    </button>
+                    <a href="{% url 'list_plans' %}" 
+                       class="back-btn text-gray-300 font-semibold py-3 px-6 rounded-lg hover-scale focus:outline-none flex-1 text-center">
+                        <i class="fas fa-times mr-2"></i>
+                        Cancel
+                    </a>
+                </div>
+            </form>
+
+            <!-- Additional Info -->
+            <div class="mt-8 pt-6 border-t border-gray-700/50">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-exclamation-triangle text-yellow-500 text-lg"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-gray-400">
+                            <span class="font-semibold text-gray-300">Note:</span> 
+                            Updating a plan will affect all existing members subscribed to this plan. 
+                            Consider creating a new plan instead for major changes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Version Info -->
+            <div class="mt-4 flex items-center justify-between text-xs text-gray-500">
+                <div>
+                    <i class="fas fa-code-branch mr-1"></i>
+                    Plan ID: #{{ plan.id }}
+                </div>
+                <div>
+                    <i class="fas fa-clock mr-1"></i>
+                    Last modified: {{ plan.updated_date }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Plan Comparison -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+        <div class="form-card p-4 rounded-xl">
+            <h3 class="text-white font-semibold mb-3 flex items-center">
+                <i class="fas fa-history mr-2 text-gym-accent"></i>
+                Before Update
+            </h3>
+            <div class="space-y-2">
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Name:</span>
+                    <span class="text-white font-medium">{{ plan.plan_name }}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Price:</span>
+                    <span class="text-gym-success font-medium">₨{{ plan.plan_price }}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Created:</span>
+                    <span class="text-gray-300">{{ plan.manufacture_date }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-card p-4 rounded-xl border border-gym-highlight/30">
+            <h3 class="text-white font-semibold mb-3 flex items-center">
+                <i class="fas fa-sync-alt mr-2 text-gym-highlight"></i>
+                After Update
+            </h3>
+            <div class="space-y-2">
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Name:</span>
+                    <span class="text-white font-medium">[Enter New Name]</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Price:</span>
+                    <span class="text-gym-success font-medium">[Enter New Price]</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Updated:</span>
+                    <span class="text-gray-300">Today</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center mt-8">
+        <p class="text-sm text-gray-500">
+            <i class="fas fa-shield mr-1 text-gym-highlight"></i>
+            All plan updates are logged in the system audit trail
+        </p>
+        <p class="text-xs text-gray-600 mt-2">
+            EliteFit Gym Management System © 2024
+        </p>
+    </div>
+</div>
+
+<script>
+    // Set today's date for updated_date field
+    document.addEventListener('DOMContentLoaded', function() {
+        const today = new Date().toISOString().split('T')[0];
+        
+        // Auto-update the updated_date field to today
+        const updatedDate = document.getElementById('updated_date');
+        if (updatedDate) {
+            updatedDate.value = today;
+        }
+        
+        // Add price formatting
+        const planPrice = document.getElementById('plan_price');
+        if (planPrice) {
+            planPrice.addEventListener('input', function() {
+                if (this.value < 0) {
+                    this.value = 0;
+                }
+                
+                // Show formatted price
+                const formatted = new Intl.NumberFormat('en-PK').format(this.value);
+                const display = document.createElement('div');
+                display.className = 'text-xs text-gym-success mt-1';
+                display.id = 'price-display';
+                
+                const existingDisplay = document.getElementById('price-display');
+                if (existingDisplay) existingDisplay.remove();
+                
+                if (this.value) {
+                    display.innerHTML = `New price: ₨${formatted} per month`;
+                    this.parentNode.appendChild(display);
+                }
+            });
+        }
+        
+        // Update "After Update" section in real-time
+        const planName = document.getElementById('plan_name');
+        if (planName) {
+            planName.addEventListener('input', function() {
+                const afterName = document.querySelector('.form-card:nth-child(2) .text-white:nth-child(2)');
+                if (afterName && this.value) {
+                    afterName.textContent = this.value;
+                }
+            });
+        }
+        
+        if (planPrice) {
+            planPrice.addEventListener('input', function() {
+                const afterPrice = document.querySelector('.form-card:nth-child(2) .text-gym-success');
+                if (afterPrice && this.value) {
+                    const formatted = new Intl.NumberFormat('en-PK').format(this.value);
+                    afterPrice.textContent = `₨${formatted}`;
+                }
+            });
+        }
+        
+        // Add confirmation dialog for form submission
+        const form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const planNameValue = document.getElementById('plan_name').value;
+                const planPriceValue = document.getElementById('plan_price').value;
+                
+                const confirmation = confirm(`Are you sure you want to update this plan?\n\nPlan Name: ${planNameValue}\nNew Price: ₨${planPriceValue}\n\nThis will affect all subscribed members.`);
+                
+                if (!confirmation) {
+                    e.preventDefault();
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>

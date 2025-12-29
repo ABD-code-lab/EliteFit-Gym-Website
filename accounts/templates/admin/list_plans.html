@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Membership Plans | EliteFit Gym</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="https://static.vecteezy.com/system/resources/thumbnails/017/764/451/small/universal-black-and-white-logo-with-the-image-of-a-sports-man-good-for-the-gym-vector.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gym-primary': '#1a202c',
+                        'gym-secondary': '#2d3748',
+                        'gym-accent': '#e53e3e',
+                        'gym-highlight': '#3182ce',
+                        'gym-success': '#38a169',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .dashboard-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .stats-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .hover-scale {
+            transition: transform 0.2s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #e53e3e 0%, #dd6b20 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(229, 62, 62, 0.3);
+        }
+        
+        .table-row-hover {
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .table-row-hover:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .action-btn-edit {
+            background: rgba(49, 130, 206, 0.15);
+            border: 1px solid rgba(49, 130, 206, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn-edit:hover {
+            background: rgba(49, 130, 206, 0.25);
+            border-color: rgba(49, 130, 206, 0.5);
+        }
+        
+        .action-btn-delete {
+            background: rgba(229, 62, 62, 0.15);
+            border: 1px solid rgba(229, 62, 62, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn-delete:hover {
+            background: rgba(229, 62, 62, 0.25);
+            border-color: rgba(229, 62, 62, 0.5);
+        }
+        
+        .id-badge {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .table-header {
+            background: rgba(26, 32, 44, 0.8);
+            border-bottom: 2px solid rgba(229, 62, 62, 0.3);
+        }
+        
+        .empty-state {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="dashboard-bg min-h-screen p-6">
+    
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-white">Membership Plans</h1>
+                <p class="text-gray-400 mt-1">Manage all subscription plans in one place</p>
+            </div>
+            <a href="{% url 'add_plan' %}" class="btn-primary text-white px-6 py-3 rounded-lg font-medium hover-scale flex items-center gap-2">
+                <i class="fas fa-plus"></i>
+                Add New Plan
+            </a>
+        </div>
+
+        <!-- Table Container -->
+        <div class="stats-card rounded-xl overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-700">
+                    <thead class="table-header">
+                        <tr>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                                <i class="fas fa-hashtag mr-2 text-gym-accent"></i>
+                                ID
+                            </th>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                                <i class="fas fa-crown mr-2 text-gym-accent"></i>
+                                Plan Name
+                            </th>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                                <i class="fas fa-tag mr-2 text-gym-accent"></i>
+                                Price (PKR)
+                            </th>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                                <i class="fas fa-calendar-plus mr-2 text-gym-accent"></i>
+                                Created Date
+                            </th>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                                <i class="fas fa-history mr-2 text-gym-accent"></i>
+                                Last Updated
+                            </th>
+                            <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                                <i class="fas fa-cog mr-2 text-gym-accent"></i>
+                                Actions
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-700">
+                        {% for plan in plans %}
+                        <tr class="table-row-hover">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="id-badge inline-flex items-center px-3 py-1 rounded-full text-xs font-medium text-gray-300">
+                                    #{{ plan.id }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-white font-medium">{{ plan.plan_name }}</div>
+                                <div class="text-xs text-gray-400 mt-1">
+                                    <i class="fas fa-info-circle mr-1 text-gym-highlight"></i>
+                                    Membership Plan
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center">
+                                    <span class="text-gym-success font-bold text-lg">₨{{ plan.plan_price }}</span>
+                                    <span class="text-gray-400 text-sm ml-2">/month</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-400">
+                                <div class="flex items-center gap-2">
+                                    <i class="far fa-calendar text-gym-highlight"></i>
+                                    {{ plan.manufacture_date }}
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-400">
+                                <div class="flex items-center gap-2">
+                                    <i class="far fa-clock text-gym-highlight"></i>
+                                    {{ plan.updated_date }}
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center gap-3">
+                                    <a href="{% url 'update_plan' plan.id %}" class="action-btn-edit text-blue-400 hover:text-blue-300 hover-scale flex items-center gap-2 px-4 py-2 rounded-md">
+                                        <i class="fas fa-edit"></i>
+                                        Edit
+                                    </a>
+                                    <a href="{% url 'delete_plan' plan.id %}" onclick="return confirm('Are you sure you want to delete this plan?');" class="action-btn-delete text-red-400 hover:text-red-300 hover-scale flex items-center gap-2 px-4 py-2 rounded-md">
+                                        <i class="fas fa-trash-alt"></i>
+                                        Delete
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="px-6 py-12 text-center">
+                                <div class="empty-state flex flex-col items-center justify-center text-gray-500 p-8 rounded-xl">
+                                    <i class="fas fa-clipboard-list text-5xl mb-4 text-gym-accent"></i>
+                                    <p class="text-xl font-medium text-gray-300">No membership plans found</p>
+                                    <p class="mt-2 text-gray-400">Get started by adding your first plan</p>
+                                    <a href="{% url 'add_plan' %}" class="btn-primary text-white px-6 py-3 rounded-lg font-medium mt-6 hover-scale flex items-center gap-2">
+                                        <i class="fas fa-plus"></i>
+                                        Create First Plan
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Footer Stats -->
+            <div class="px-6 py-4 bg-gym-primary/80 border-t border-gray-700 flex justify-between items-center">
+                <div class="text-sm text-gray-400">
+                    <i class="fas fa-layer-group mr-2 text-gym-accent"></i>
+                    Total Plans: <span class="font-bold text-white">{{ plans|length }}</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="text-sm text-gray-400">
+                        <i class="fas fa-info-circle mr-2 text-gym-highlight"></i>
+                        Manage your subscription plans
+                    </div>
+                    <div class="h-2 w-2 rounded-full bg-gym-success animate-pulse"></div>
+                    <div class="text-xs text-gray-500">
+                        <i class="fas fa-database mr-1"></i>
+                        EliteFit Gym System
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <div class="mt-8">
+            <a href="/admin-dashboard" class="text-gray-400 hover:text-white hover-scale transition duration-200 flex items-center gap-2 group">
+                <i class="fas fa-arrow-left group-hover:text-gym-accent transition duration-200"></i>
+                <span class="group-hover:text-white transition duration-200">Back to Dashboard</span>
+            </a>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+            <div class="stats-card p-4 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Active Plans</p>
+                        <p class="text-white text-2xl font-bold mt-1">{{ plans|length }}</p>
+                    </div>
+                    <div class="h-12 w-12 rounded-full bg-gym-accent/20 flex items-center justify-center">
+                        <i class="fas fa-crown text-gym-accent"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="stats-card p-4 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Avg. Price</p>
+                        <p class="text-white text-2xl font-bold mt-1">
+                            0
+                        </p>
+                    </div>
+                    <div class="h-12 w-12 rounded-full bg-gym-success/20 flex items-center justify-center">
+                        <i class="fas fa-tag text-gym-success"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="stats-card p-4 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Last Updated</p>
+                        <p class="text-white text-sm font-medium mt-1">
+                            {% if plans %}{{ plans.0.updated_date }}{% else %}N/A{% endif %}
+                        </p>
+                    </div>
+                    <div class="h-12 w-12 rounded-full bg-gym-highlight/20 flex items-center justify-center">
+                        <i class="fas fa-history text-gym-highlight"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add hover effects to table rows
+        document.addEventListener('DOMContentLoaded', function() {
+            const tableRows = document.querySelectorAll('tbody tr');
+            
+            tableRows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(5px)';
+                });
+                
+                row.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+            
+            // Add animation to empty state
+            const emptyState = document.querySelector('.empty-state');
+            if (emptyState) {
+                emptyState.style.animation = 'pulse 2s infinite';
+            }
+        });
+    </script>
+
+    <style>
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        table tbody tr {
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        
+        .id-badge:hover {
+            background: rgba(229, 62, 62, 0.2);
+            border-color: rgba(229, 62, 62, 0.4);
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>BMI Calculator | EliteFit Gym</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://static.vecteezy.com/system/resources/thumbnails/017/764/451/small/universal-black-and-white-logo-with-the-image-of-a-sports-man-good-for-the-gym-vector.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gym-primary': '#1a202c',
+                        'gym-secondary': '#2d3748',
+                        'gym-accent': '#e53e3e',
+                        'gym-highlight': '#3182ce',
+                        'gym-success': '#38a169',
+                        'gym-warning': '#d69e2e',
+                        'gym-danger': '#c53030',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .dashboard-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .calculator-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .calculator-card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .hover-scale {
+            transition: transform 0.2s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #e53e3e 0%, #dd6b20 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(229, 62, 62, 0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .form-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: rgba(229, 62, 62, 0.5);
+            box-shadow: 0 0 0 2px rgba(229, 62, 62, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .info-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+        }
+        
+        .bmi-underweight {
+            background: rgba(49, 130, 206, 0.15);
+            border: 1px solid rgba(49, 130, 206, 0.3);
+            color: #3182ce;
+        }
+        
+        .bmi-normal {
+            background: rgba(56, 161, 105, 0.15);
+            border: 1px solid rgba(56, 161, 105, 0.3);
+            color: #38a169;
+        }
+        
+        .bmi-overweight {
+            background: rgba(214, 158, 46, 0.15);
+            border: 1px solid rgba(214, 158, 46, 0.3);
+            color: #d69e2e;
+        }
+        
+        .bmi-obese {
+            background: rgba(197, 48, 48, 0.15);
+            border: 1px solid rgba(197, 48, 48, 0.3);
+            color: #c53030;
+        }
+        
+        .bmi-extreme-obese {
+            background: rgba(102, 51, 153, 0.15);
+            border: 1px solid rgba(102, 51, 153, 0.3);
+            color: #8b5cf6;
+        }
+        
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.2) 50%,
+                transparent 100%
+            );
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(229, 62, 62, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(229, 62, 62, 0);
+            }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .scale-in {
+            animation: scaleIn 0.3s ease-out;
+        }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body class="dashboard-bg min-h-screen p-6">
+
+<div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+        <div class="flex items-center gap-4">
+            <div class="h-16 w-16 rounded-full bg-gradient-to-br from-gym-accent to-orange-600 flex items-center justify-center pulse-animation">
+                <i class="fas fa-weight text-white text-2xl"></i>
+            </div>
+            <div>
+                <h1 class="text-3xl font-bold text-white">BMI Calculator</h1>
+                <p class="text-gray-300 mt-1">Calculate your Body Mass Index and track your fitness progress</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="/trainer-dashboard"
+               class="btn-secondary text-gray-300 hover:text-white px-4 py-3 rounded-lg hover-scale flex items-center gap-2">
+                <i class="fas fa-arrow-left"></i>
+                Back to Dashboard
+            </a>
+            <button onclick="saveResults()"
+                   class="btn-primary text-white px-5 py-3 rounded-lg hover-scale flex items-center gap-2">
+                <i class="fas fa-save"></i>
+                Save Results
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Calculator Section -->
+        <div class="lg:col-span-2">
+            <div class="calculator-card rounded-2xl overflow-hidden">
+                <!-- Calculator Header -->
+                <div class="bg-gradient-to-r from-gym-primary via-gym-secondary to-gym-primary p-8 text-white">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-2xl font-bold mb-2">Calculate Your BMI</h2>
+                            <p class="text-gray-300 opacity-90">Enter your measurements to get instant results</p>
+                        </div>
+                        <div class="h-16 w-16 rounded-full bg-gradient-to-br from-gym-accent to-orange-600 flex items-center justify-center border border-gym-accent/30">
+                            <i class="fas fa-calculator text-2xl text-white"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculator Form -->
+                <div class="p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Measurement System Selector -->
+                        <div class="md:col-span-2">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-white font-semibold">Measurement System</h3>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm text-gray-400">Current:</span>
+                                    <span id="current-system" class="text-gym-accent font-medium">Metric (kg/cm)</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <label class="relative cursor-pointer">
+                                    <input type="radio" 
+                                           name="measurement" 
+                                           value="metric" 
+                                           class="sr-only peer"
+                                           checked 
+                                           onchange="toggleMeasurementSystem('metric')">
+                                    <div class="info-card peer-checked:border-gym-accent peer-checked:bg-gym-accent/10 p-4 rounded-lg border-2 border-transparent hover:border-gym-accent/50 transition-all duration-200">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center">
+                                                <div class="h-10 w-10 rounded-full bg-gym-accent/20 flex items-center justify-center mr-3">
+                                                    <i class="fas fa-globe-europe text-gym-accent"></i>
+                                                </div>
+                                                <div>
+                                                    <p class="text-white font-medium">Metric System</p>
+                                                    <p class="text-gray-400 text-sm">Kilograms & Centimeters</p>
+                                                </div>
+                                            </div>
+                                            <div class="h-6 w-6 rounded-full border-2 border-gray-400 peer-checked:bg-gym-accent peer-checked:border-gym-accent flex items-center justify-center">
+                                                <i class="fas fa-check text-white text-xs hidden peer-checked:block"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </label>
+                                
+                                <label class="relative cursor-pointer">
+                                    <input type="radio" 
+                                           name="measurement" 
+                                           value="imperial" 
+                                           class="sr-only peer"
+                                           onchange="toggleMeasurementSystem('imperial')">
+                                    <div class="info-card peer-checked:border-gym-accent peer-checked:bg-gym-accent/10 p-4 rounded-lg border-2 border-transparent hover:border-gym-accent/50 transition-all duration-200">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center">
+                                                <div class="h-10 w-10 rounded-full bg-purple-500/20 flex items-center justify-center mr-3">
+                                                    <i class="fas fa-flag-usa text-purple-400"></i>
+                                                </div>
+                                                <div>
+                                                    <p class="text-white font-medium">Imperial System</p>
+                                                    <p class="text-gray-400 text-sm">Pounds & Inches</p>
+                                                </div>
+                                            </div>
+                                            <div class="h-6 w-6 rounded-full border-2 border-gray-400 peer-checked:bg-gym-accent peer-checked:border-gym-accent flex items-center justify-center">
+                                                <i class="fas fa-check text-white text-xs hidden peer-checked:block"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Input Fields -->
+                        <div id="metric-inputs">
+                            <!-- Weight Input (Metric) -->
+                            <div>
+                                <label class="block text-gray-300 font-semibold mb-3">
+                                    <i class="fas fa-weight mr-2 text-gym-accent"></i>
+                                    Weight (kg)
+                                </label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-weight text-gray-400"></i>
+                                    </div>
+                                    <input type="number" 
+                                           id="weight-kg"
+                                           step="0.1"
+                                           min="20"
+                                           max="300"
+                                           class="form-input w-full pl-10 pr-4 py-3 rounded-lg outline-none"
+                                           placeholder="Enter weight in kg"
+                                           value="70">
+                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                        <span class="text-gray-400">kg</span>
+                                    </div>
+                                </div>
+                                <div class="mt-2">
+                                    <input type="range" 
+                                           id="weight-kg-slider"
+                                           min="20"
+                                           max="300"
+                                           step="0.5"
+                                           value="70"
+                                           class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-gym-accent"
+                                           oninput="updateWeightFromSlider('metric', this.value)">
+                                    <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                        <span>20 kg</span>
+                                        <span>Current: <span id="weight-kg-value" class="text-white">70</span> kg</span>
+                                        <span>300 kg</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Height Input (Metric) -->
+                            <div>
+                                <label class="block text-gray-300 font-semibold mb-3">
+                                    <i class="fas fa-ruler-vertical mr-2 text-gym-accent"></i>
+                                    Height (cm)
+                                </label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-ruler text-gray-400"></i>
+                                    </div>
+                                    <input type="number" 
+                                           id="height-cm"
+                                           step="0.1"
+                                           min="50"
+                                           max="250"
+                                           class="form-input w-full pl-10 pr-4 py-3 rounded-lg outline-none"
+                                           placeholder="Enter height in cm"
+                                           value="175">
+                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                        <span class="text-gray-400">cm</span>
+                                    </div>
+                                </div>
+                                <div class="mt-2">
+                                    <input type="range" 
+                                           id="height-cm-slider"
+                                           min="50"
+                                           max="250"
+                                           step="0.5"
+                                           value="175"
+                                           class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-gym-accent"
+                                           oninput="updateHeightFromSlider('metric', this.value)">
+                                    <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                        <span>50 cm</span>
+                                        <span>Current: <span id="height-cm-value" class="text-white">175</span> cm</span>
+                                        <span>250 cm</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="imperial-inputs" class="hidden">
+                            <!-- Weight Input (Imperial) -->
+                            <div>
+                                <label class="block text-gray-300 font-semibold mb-3">
+                                    <i class="fas fa-weight mr-2 text-gym-accent"></i>
+                                    Weight (lbs)
+                                </label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-weight text-gray-400"></i>
+                                    </div>
+                                    <input type="number" 
+                                           id="weight-lbs"
+                                           step="0.1"
+                                           min="44"
+                                           max="660"
+                                           class="form-input w-full pl-10 pr-4 py-3 rounded-lg outline-none"
+                                           placeholder="Enter weight in lbs"
+                                           value="154.3">
+                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                        <span class="text-gray-400">lbs</span>
+                                    </div>
+                                </div>
+                                <div class="mt-2">
+                                    <input type="range" 
+                                           id="weight-lbs-slider"
+                                           min="44"
+                                           max="660"
+                                           step="0.5"
+                                           value="154.3"
+                                           class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-gym-accent"
+                                           oninput="updateWeightFromSlider('imperial', this.value)">
+                                    <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                        <span>44 lbs</span>
+                                        <span>Current: <span id="weight-lbs-value" class="text-white">154.3</span> lbs</span>
+                                        <span>660 lbs</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Height Input (Imperial) -->
+                            <div>
+                                <label class="block text-gray-300 font-semibold mb-3">
+                                    <i class="fas fa-ruler-vertical mr-2 text-gym-accent"></i>
+                                    Height (ft & in)
+                                </label>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <i class="fas fa-ruler text-gray-400"></i>
+                                        </div>
+                                        <input type="number" 
+                                               id="height-ft"
+                                               min="3"
+                                               max="8"
+                                               class="form-input w-full pl-10 pr-4 py-3 rounded-lg outline-none"
+                                               placeholder="Feet"
+                                               value="5">
+                                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                            <span class="text-gray-400">ft</span>
+                                        </div>
+                                    </div>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <i class="fas fa-ruler text-gray-400"></i>
+                                        </div>
+                                        <input type="number" 
+                                               id="height-in"
+                                               min="0"
+                                               max="11"
+                                               class="form-input w-full pl-10 pr-4 py-3 rounded-lg outline-none"
+                                               placeholder="Inches"
+                                               value="9">
+                                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                            <span class="text-gray-400">in</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-2">
+                                    <input type="range" 
+                                           id="height-inches-slider"
+                                           min="36"
+                                           max="107"
+                                           step="0.5"
+                                           value="69"
+                                           class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-gym-accent"
+                                           oninput="updateHeightFromSlider('imperial', this.value)">
+                                    <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                        <span>3 ft</span>
+                                        <span>Current: <span id="height-ft-value" class="text-white">5</span> ft <span id="height-in-value" class="text-white">9</span> in</span>
+                                        <span>8 ft 11 in</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Age and Gender -->
+                        <div>
+                            <label class="block text-gray-300 font-semibold mb-3">
+                                <i class="fas fa-user mr-2 text-gym-accent"></i>
+                                Age
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-birthday-cake text-gray-400"></i>
+                                </div>
+                                <input type="number" 
+                                       id="age"
+                                       min="2"
+                                       max="120"
+                                       class="form-input w-full pl-10 pr-4 py-3 rounded-lg outline-none"
+                                       placeholder="Enter your age"
+                                       value="30">
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                    <span class="text-gray-400">years</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-300 font-semibold mb-3">
+                                <i class="fas fa-venus-mars mr-2 text-gym-accent"></i>
+                                Gender
+                            </label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="relative cursor-pointer">
+                                    <input type="radio" 
+                                           name="gender" 
+                                           value="male" 
+                                           class="sr-only peer"
+                                           checked>
+                                    <div class="info-card peer-checked:border-gym-highlight peer-checked:bg-gym-highlight/10 p-3 rounded-lg border border-gray-700 hover:border-gym-highlight/50 transition-all duration-200 text-center">
+                                        <i class="fas fa-mars text-blue-400 text-lg mb-1"></i>
+                                        <p class="text-white text-sm">Male</p>
+                                    </div>
+                                </label>
+                                <label class="relative cursor-pointer">
+                                    <input type="radio" 
+                                           name="gender" 
+                                           value="female" 
+                                           class="sr-only peer">
+                                    <div class="info-card peer-checked:border-pink-500 peer-checked:bg-pink-500/10 p-3 rounded-lg border border-gray-700 hover:border-pink-500/50 transition-all duration-200 text-center">
+                                        <i class="fas fa-venus text-pink-400 text-lg mb-1"></i>
+                                        <p class="text-white text-sm">Female</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculate Button -->
+                    <div class="mt-8 pt-6 border-t border-gray-700/50">
+                        <button onclick="calculateBMI()"
+                                class="btn-primary text-white w-full py-3 px-6 rounded-lg hover-scale flex items-center justify-center gap-2 text-lg font-semibold">
+                            <i class="fas fa-calculator"></i>
+                            Calculate BMI
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div>
+            <div class="calculator-card rounded-2xl overflow-hidden h-full">
+                <!-- Results Header -->
+                <div class="bg-gradient-to-r from-gym-primary via-gym-secondary to-gym-primary p-8 text-white">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-2xl font-bold mb-2">Your Results</h2>
+                            <p class="text-gray-300 opacity-90">BMI Score & Analysis</p>
+                        </div>
+                        <div class="h-16 w-16 rounded-full bg-gradient-to-br from-gym-success to-green-500 flex items-center justify-center border border-gym-success/30">
+                            <i class="fas fa-chart-line text-2xl text-white"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Content -->
+                <div class="p-8">
+                    <div id="results-placeholder" class="text-center py-12">
+                        <div class="h-24 w-24 rounded-full bg-gray-800/50 flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-calculator text-4xl text-gray-500"></i>
+                        </div>
+                        <p class="text-gray-400 text-lg">Enter your measurements and click "Calculate BMI" to see your results</p>
+                    </div>
+
+                    <div id="results-content" class="hidden slide-in">
+                        <!-- BMI Score -->
+                        <div class="text-center mb-8">
+                            <div class="text-5xl font-bold text-white mb-2" id="bmi-score">22.9</div>
+                            <div class="text-gray-400">Body Mass Index</div>
+                            <div id="bmi-category" class="bmi-normal inline-flex items-center px-4 py-1 rounded-full text-sm font-medium mt-3">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                <span>Normal Weight</span>
+                            </div>
+                        </div>
+
+                        <!-- BMI Scale -->
+                        <div class="mb-8">
+                            <h3 class="text-white font-semibold mb-4 flex items-center">
+                                <i class="fas fa-sliders-h mr-2 text-gym-accent"></i>
+                                BMI Scale
+                            </h3>
+                            <div class="progress-bar mb-2">
+                                <div id="bmi-progress" class="progress-fill" style="width: 45.8%"></div>
+                            </div>
+                            <div class="flex justify-between text-xs text-gray-400">
+                                <span>Underweight<br>&lt; 18.5</span>
+                                <span>Normal<br>18.5 - 24.9</span>
+                                <span>Overweight<br>25 - 29.9</span>
+                                <span>Obese<br>30 - 34.9</span>
+                                <span>Extreme Obese<br>≥ 35</span>
+                            </div>
+                            <div class="mt-2 text-center text-sm text-gray-400">
+                                Your position: <span id="bmi-position" class="text-white font-medium">Normal Weight</span>
+                            </div>
+                        </div>
+
+                        <!-- Health Insights -->
+                        <div class="mb-8">
+                            <h3 class="text-white font-semibold mb-4 flex items-center">
+                                <i class="fas fa-heartbeat mr-2 text-gym-accent"></i>
+                                Health Insights
+                            </h3>
+                            <div id="health-insights" class="space-y-3">
+                                <div class="flex items-start">
+                                    <i class="fas fa-check-circle text-gym-success mt-1 mr-3"></i>
+                                    <p class="text-gray-300 text-sm">Your BMI indicates a healthy weight range for your height.</p>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fas fa-info-circle text-gym-highlight mt-1 mr-3"></i>
+                                    <p class="text-gray-300 text-sm">Maintain your current lifestyle with regular exercise.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ideal Weight Range -->
+                        <div class="info-card p-4 rounded-lg mb-6">
+                            <h4 class="text-white font-semibold mb-2 flex items-center">
+                                <i class="fas fa-balance-scale mr-2 text-gym-accent"></i>
+                                Ideal Weight Range
+                            </h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="text-center">
+                                    <div class="text-xl font-bold text-white" id="ideal-min">56.3</div>
+                                    <div class="text-gray-400 text-sm">Minimum (kg)</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-xl font-bold text-white" id="ideal-max">76.0</div>
+                                    <div class="text-gray-400 text-sm">Maximum (kg)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recommendations -->
+                        <div>
+                            <h3 class="text-white font-semibold mb-3 flex items-center">
+                                <i class="fas fa-lightbulb mr-2 text-gym-accent"></i>
+                                Recommendations
+                            </h3>
+                            <div id="recommendations" class="space-y-2">
+                                <div class="flex items-center text-sm text-gray-300">
+                                    <i class="fas fa-dumbbell mr-2 text-gym-accent"></i>
+                                    Continue regular strength training 3-4 times per week
+                                </div>
+                                <div class="flex items-center text-sm text-gray-300">
+                                    <i class="fas fa-apple-alt mr-2 text-gym-accent"></i>
+                                    Maintain balanced nutrition with adequate protein
+                                </div>
+                                <div class="flex items-center text-sm text-gray-300">
+                                    <i class="fas fa-bed mr-2 text-gym-accent"></i>
+                                    Ensure 7-8 hours of quality sleep nightly
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- History Button -->
+                    <div class="mt-8 pt-6 border-t border-gray-700/50">
+                        <button onclick="showHistory()"
+                                class="btn-secondary text-gray-300 hover:text-white w-full py-3 rounded-lg hover-scale flex items-center justify-center gap-2">
+                            <i class="fas fa-history"></i>
+                            View History
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Information -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+        <div class="calculator-card p-6 rounded-xl">
+            <h3 class="text-white font-semibold mb-4 flex items-center">
+                <i class="fas fa-info-circle mr-2 text-gym-highlight"></i>
+                About BMI
+            </h3>
+            <p class="text-gray-300 text-sm mb-3">
+                Body Mass Index (BMI) is a measure of body fat based on height and weight that applies to adult men and women.
+            </p>
+            <ul class="text-gray-400 text-sm space-y-2">
+                <li class="flex items-start">
+                    <i class="fas fa-check text-gym-success mt-1 mr-2"></i>
+                    Used as a screening tool for weight categories
+                </li>
+                <li class="flex items-start">
+                    <i class="fas fa-check text-gym-success mt-1 mr-2"></i>
+                    Helps identify potential health risks
+                </li>
+                <li class="flex items-start">
+                    <i class="fas fa-exclamation-triangle text-gym-warning mt-1 mr-2"></i>
+                    Doesn't directly measure body fat percentage
+                </li>
+            </ul>
+        </div>
+        
+        <div class="calculator-card p-6 rounded-xl">
+            <h3 class="text-white font-semibold mb-4 flex items-center">
+                <i class="fas fa-chart-bar mr-2 text-gym-accent"></i>
+                BMI Categories
+            </h3>
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-300 text-sm">Underweight</span>
+                    <span class="bmi-underweight text-xs px-2 py-1 rounded-full">&lt; 18.5</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-300 text-sm">Normal</span>
+                    <span class="bmi-normal text-xs px-2 py-1 rounded-full">18.5 - 24.9</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-300 text-sm">Overweight</span>
+                    <span class="bmi-overweight text-xs px-2 py-1 rounded-full">25 - 29.9</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-300 text-sm">Obese</span>
+                    <span class="bmi-obese text-xs px-2 py-1 rounded-full">30 - 34.9</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-300 text-sm">Extreme Obese</span>
+                    <span class="bmi-extreme-obese text-xs px-2 py-1 rounded-full">≥ 35</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="calculator-card p-6 rounded-xl">
+            <h3 class="text-white font-semibold mb-4 flex items-center">
+                <i class="fas fa-shield-alt mr-2 text-gym-success"></i>
+                Health Tips
+            </h3>
+            <div class="space-y-3">
+                <div class="flex items-start">
+                    <div class="h-8 w-8 rounded-full bg-gym-success/20 flex items-center justify-center mr-3 flex-shrink-0">
+                        <i class="fas fa-utensils text-gym-success text-sm"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm">Focus on nutrient-dense foods and portion control</p>
+                </div>
+                <div class="flex items-start">
+                    <div class="h-8 w-8 rounded-full bg-gym-highlight/20 flex items-center justify-center mr-3 flex-shrink-0">
+                        <i class="fas fa-running text-gym-highlight text-sm"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm">Aim for 150 minutes of moderate exercise weekly</p>
+                </div>
+                <div class="flex items-start">
+                    <div class="h-8 w-8 rounded-full bg-purple-500/20 flex items-center justify-center mr-3 flex-shrink-0">
+                        <i class="fas fa-tint text-purple-400 text-sm"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm">Stay hydrated with at least 2 liters of water daily</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center mt-8">
+        <p class="text-sm text-gray-500">
+            <i class="fas fa-shield mr-1 text-gym-highlight"></i>
+            BMI Calculator for informational purposes only. Consult a healthcare professional for medical advice.
+        </p>
+        <p class="text-xs text-gray-600 mt-2">
+            EliteFit Gym Fitness Tools © 2024
+        </p>
+    </div>
+</div>
+
+<!-- History Modal -->
+<div id="history-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+    <div class="calculator-card rounded-xl p-8 max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-white text-xl font-bold">BMI History</h3>
+            <button onclick="closeHistory()" class="text-gray-400 hover:text-white">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <div id="history-content" class="space-y-4">
+            <!-- History will be populated here -->
+        </div>
+        <div class="mt-6 text-center">
+            <button onclick="clearHistory()" class="btn-secondary text-gray-300 hover:text-white px-4 py-2 rounded-lg">
+                Clear History
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Initialize with default values
+    let currentSystem = 'metric';
+    let bmiHistory = JSON.parse(localStorage.getItem('bmiHistory')) || [];
+
+    // Update display when sliders change
+    function updateWeightFromSlider(system, value) {
+        if (system === 'metric') {
+            document.getElementById('weight-kg').value = value;
+            document.getElementById('weight-kg-value').textContent = value;
+        } else {
+            document.getElementById('weight-lbs').value = value;
+            document.getElementById('weight-lbs-value').textContent = value;
+        }
+    }
+
+    function updateHeightFromSlider(system, value) {
+        if (system === 'metric') {
+            document.getElementById('height-cm').value = value;
+            document.getElementById('height-cm-value').textContent = value;
+        } else {
+            // Convert total inches to feet and inches
+            const feet = Math.floor(value / 12);
+            const inches = Math.round(value % 12);
+            
+            document.getElementById('height-ft').value = feet;
+            document.getElementById('height-in').value = inches;
+            document.getElementById('height-ft-value').textContent = feet;
+            document.getElementById('height-in-value').textContent = inches;
+            document.getElementById('height-inches-slider').value = value;
+        }
+    }
+
+    // Toggle between metric and imperial systems
+    function toggleMeasurementSystem(system) {
+        currentSystem = system;
+        document.getElementById('current-system').textContent = 
+            system === 'metric' ? 'Metric (kg/cm)' : 'Imperial (lbs/ft)';
+        
+        if (system === 'metric') {
+            document.getElementById('metric-inputs').classList.remove('hidden');
+            document.getElementById('imperial-inputs').classList.add('hidden');
+            
+            // Convert values if previously using imperial
+            if (document.getElementById('weight-lbs').value) {
+                const lbs = parseFloat(document.getElementById('weight-lbs').value);
+                const kg = lbs * 0.453592;
+                document.getElementById('weight-kg').value = kg.toFixed(1);
+                document.getElementById('weight-kg-slider').value = kg.toFixed(1);
+                document.getElementById('weight-kg-value').textContent = kg.toFixed(1);
+                
+                const ft = parseFloat(document.getElementById('height-ft').value);
+                const inches = parseFloat(document.getElementById('height-in').value);
+                const totalInches = (ft * 12) + inches;
+                const cm = totalInches * 2.54;
+                document.getElementById('height-cm').value = cm.toFixed(1);
+                document.getElementById('height-cm-slider').value = cm.toFixed(1);
+                document.getElementById('height-cm-value').textContent = cm.toFixed(1);
+            }
+        } else {
+            document.getElementById('metric-inputs').classList.add('hidden');
+            document.getElementById('imperial-inputs').classList.remove('hidden');
+            
+            // Convert values if previously using metric
+            if (document.getElementById('weight-kg').value) {
+                const kg = parseFloat(document.getElementById('weight-kg').value);
+                const lbs = kg * 2.20462;
+                document.getElementById('weight-lbs').value = lbs.toFixed(1);
+                document.getElementById('weight-lbs-slider').value = lbs.toFixed(1);
+                document.getElementById('weight-lbs-value').textContent = lbs.toFixed(1);
+                
+                const cm = parseFloat(document.getElementById('height-cm').value);
+                const totalInches = cm / 2.54;
+                const feet = Math.floor(totalInches / 12);
+                const inches = Math.round(totalInches % 12);
+                
+                document.getElementById('height-ft').value = feet;
+                document.getElementById('height-in').value = inches;
+                document.getElementById('height-ft-value').textContent = feet;
+                document.getElementById('height-in-value').textContent = inches;
+                document.getElementById('height-inches-slider').value = totalInches.toFixed(1);
+            }
+        }
+    }
+
+    // Calculate BMI
+    function calculateBMI() {
+        let weight, height, bmi;
+        const age = parseInt(document.getElementById('age').value);
+        const gender = document.querySelector('input[name="gender"]:checked').value;
+        
+        if (currentSystem === 'metric') {
+            weight = parseFloat(document.getElementById('weight-kg').value);
+            height = parseFloat(document.getElementById('height-cm').value) / 100; // Convert to meters
+        } else {
+            weight = parseFloat(document.getElementById('weight-lbs').value) * 0.453592; // Convert to kg
+            const feet = parseFloat(document.getElementById('height-ft').value);
+            const inches = parseFloat(document.getElementById('height-in').value);
+            height = ((feet * 12) + inches) * 0.0254; // Convert to meters
+        }
+        
+        // Validate inputs
+        if (!weight || !height || weight <= 0 || height <= 0) {
+            showNotification('Please enter valid weight and height values', 'error');
+            return;
+        }
+        
+        if (age < 2 || age > 120) {
+            showNotification('Please enter a valid age (2-120)', 'error');
+            return;
+        }
+        
+        // Calculate BMI
+        bmi = weight / (height * height);
+        
+        // Display results
+        displayResults(bmi, weight, height, age, gender);
+        
+        // Save to history
+        saveToHistory(bmi, weight, height, age, gender);
+    }
+
+    // Display results
+    function displayResults(bmi, weight, height, age, gender) {
+        // Hide placeholder, show results
+        document.getElementById('results-placeholder').classList.add('hidden');
+        document.getElementById('results-content').classList.remove('hidden');
+        
+        // Format BMI score
+        const bmiScore = bmi.toFixed(1);
+        document.getElementById('bmi-score').textContent = bmiScore;
+        
+        // Determine category and set colors
+        let category, categoryClass, position;
+        let progressWidth = 0;
+        
+        if (bmi < 18.5) {
+            category = 'Underweight';
+            categoryClass = 'bmi-underweight';
+            position = 'Underweight';
+            progressWidth = (bmi / 18.5) * 20;
+        } else if (bmi < 25) {
+            category = 'Normal Weight';
+            categoryClass = 'bmi-normal';
+            position = 'Normal Weight';
+            progressWidth = 20 + ((bmi - 18.5) / (25 - 18.5)) * 20;
+        } else if (bmi < 30) {
+            category = 'Overweight';
+            categoryClass = 'bmi-overweight';
+            position = 'Overweight';
+            progressWidth = 40 + ((bmi - 25) / (30 - 25)) * 20;
+        } else if (bmi < 35) {
+            category = 'Obese';
+            categoryClass = 'bmi-obese';
+            position = 'Obese';
+            progressWidth = 60 + ((bmi - 30) / (35 - 30)) * 20;
+        } else {
+            category = 'Extreme Obese';
+            categoryClass = 'bmi-extreme-obese';
+            position = 'Extreme Obese';
+            progressWidth = 80 + ((bmi - 35) / 15) * 20;
+        }
+        
+        // Update category display
+        const categoryElement = document.getElementById('bmi-category');
+        categoryElement.className = `${categoryClass} inline-flex items-center px-4 py-1 rounded-full text-sm font-medium mt-3`;
+        categoryElement.innerHTML = `<i class="fas fa-${bmi < 25 ? 'check' : 'exclamation'}-circle mr-2"></i><span>${category}</span>`;
+        
+        // Update progress bar
+        document.getElementById('bmi-progress').style.width = `${Math.min(progressWidth, 100)}%`;
+        document.getElementById('bmi-position').textContent = position;
+        
+        // Set progress bar color based on BMI
+        const progressFill = document.getElementById('bmi-progress');
+        if (bmi < 18.5) {
+            progressFill.style.background = 'linear-gradient(90deg, #3182ce, #4c8fdb)';
+        } else if (bmi < 25) {
+            progressFill.style.background = 'linear-gradient(90deg, #38a169, #48bb78)';
+        } else if (bmi < 30) {
+            progressFill.style.background = 'linear-gradient(90deg, #d69e2e, #ecc94b)';
+        } else if (bmi < 35) {
+            progressFill.style.background = 'linear-gradient(90deg, #c53030, #e53e3e)';
+        } else {
+            progressFill.style.background = 'linear-gradient(90deg, #8b5cf6, #a78bfa)';
+        }
+        
+        // Calculate ideal weight range (BMI 18.5-24.9)
+        const minWeight = 18.5 * (height * height);
+        const maxWeight = 24.9 * (height * height);
+        
+        // Display ideal weight range
+        document.getElementById('ideal-min').textContent = minWeight.toFixed(1);
+        document.getElementById('ideal-max').textContent = maxWeight.toFixed(1);
+        
+        // Update health insights
+        const insightsElement = document.getElementById('health-insights');
+        let insightsHTML = '';
+        
+        if (bmi < 18.5) {
+            insightsHTML = `
+                <div class="flex items-start">
+                    <i class="fas fa-exclamation-triangle text-yellow-400 mt-1 mr-3"></i>
+                    <p class="text-gray-300 text-sm">Your BMI indicates you may be underweight. Consider consulting a nutritionist.</p>
+                </div>
+                <div class="flex items-start">
+                    <i class="fas fa-utensils text-blue-400 mt-1 mr-3"></i>
+                    <p class="text-gray-300 text-sm">Focus on nutrient-dense foods and consider increasing calorie intake.</p>
+                </div>
+            `;
+        } else if (bmi < 25) {
+            insightsHTML = `
+                <div class="flex items-start">
+                    <i class="fas fa-check-circle text-gym-success mt-1 mr-3"></i>
+                    <p class="text-gray-300 text-sm">Your BMI indicates a healthy weight range for your height.</p>
+                </div>
+                <div class="flex items-start">
+                    <i class="fas fa-info-circle text-gym-highlight mt-1 mr-3"></i>
+                    <p class="text-gray-300 text-sm">Maintain your current lifestyle with regular exercise and balanced nutrition.</p>
+                </div>
+            `;
+        } else if (bmi < 30) {
+            insightsHTML = `
+                <div class="flex items-start">
+                    <i class="fas fa-exclamation-triangle text-yellow-400 mt-1 mr-3"></i>
+                    <p class="text-gray-300 text-sm">Your BMI indicates you may be overweight. Consider lifestyle adjustments.</p>
+                </div>
+                <div class="flex items-start">
+                    <i class="fas fa-running text-blue-400 mt-1 mr-3"></i>
+                    <p class="text-gray-300 text-sm">Increase physical activity and focus on portion control.</p>
+                </div>
+            `;
+        } else {
+            insightsHTML = `
+                <div class="flex items-start">
+                    <i class="fas fa-exclamation-circle text-red-400 mt-1 mr-3"></i>
+                    <p class="text-gray-300 text-sm">Your BMI indicates obesity. Please consult a healthcare professional.</p>
+                </div>
+                <div class="flex items-start">
+                    <i class="fas fa-heartbeat text-blue-400 mt-1 mr-3"></i>
+                    <p class="text-gray-300 text-sm">Focus on sustainable weight loss through diet and exercise changes.</p>
+                </div>
+            `;
+        }
+        
+        insightsElement.innerHTML = insightsHTML;
+        
+        // Update recommendations based on BMI and gender
+        const recommendationsElement = document.getElementById('recommendations');
+        let recommendationsHTML = '';
+        
+        if (bmi < 18.5) {
+            recommendationsHTML = `
+                <div class="flex items-center text-sm text-gray-300">
+                    <i class="fas fa-utensils mr-2 text-gym-accent"></i>
+                    Increase calorie intake with nutrient-rich foods
+                </div>
+                <div class="flex items-center text-sm text-gray-300">
+                    <i class="fas fa-dumbbell mr-2 text-gym-accent"></i>
+                    Focus on strength training to build muscle mass
+                </div>
+                <div class="flex items-center text-sm text-gray-300">
+                    <i class="fas fa-user-md mr-2 text-gym-accent"></i>
+                    Consult with a nutritionist for personalized advice
+                </div>
+            `;
+        } else if (bmi < 25) {
+            recommendationsHTML = `
+                <div class="flex items-center text-sm text-gray-300">
+                    <i class="fas fa-dumbbell mr-2 text-gym-accent"></i>
+                    Continue regular strength training 3-4 times per week
+                </div>
+                <div class="flex items-center text-sm text-gray-300">
+                    <i class="fas fa-apple-alt mr-2 text-gym-accent"></i>
+                    Maintain balanced nutrition with adequate protein
+                </div>
+                <div class="flex items-center text-sm text-gray-300">
+                    <i class="fas fa-bed mr-2 text-gym-accent"></i>
+                    Ensure 7-8 hours of quality sleep nightly
+                </div>
+            `;
+        } else {
+            recommendationsHTML = `
+                <div class="flex items-center text-sm text-gray-300">
+                    <i class="fas fa-walking mr-2 text-gym-accent"></i>
+                    Start with 30 minutes of moderate exercise daily
+                </div>
+                <div class="flex items-center text-sm text-gray-300">
+                    <i class="fas fa-carrot mr-2 text-gym-accent"></i>
+                    Reduce processed foods and increase vegetables
+                </div>
+                <div class="flex items-center text-sm text-gray-300">
+                    <i class="fas fa-weight mr-2 text-gym-accent"></i>
+                    Aim for gradual weight loss of 0.5-1kg per week
+                </div>
+            `;
+        }
+        
+        recommendationsElement.innerHTML = recommendationsHTML;
+        
+        // Add animation
+        document.getElementById('results-content').classList.add('scale-in');
+        setTimeout(() => {
+            document.getElementById('results-content').classList.remove('scale-in');
+        }, 300);
+        
+        showNotification(`BMI calculated: ${bmiScore} (${category})`, 'success');
+    }
+
+    // Save results to history
+    function saveToHistory(bmi, weight, height, age, gender) {
+        const entry = {
+            date: new Date().toISOString(),
+            bmi: bmi.toFixed(1),
+            weight: weight.toFixed(1),
+            height: height.toFixed(2),
+            age: age,
+            gender: gender,
+            system: currentSystem
+        };
+        
+        bmiHistory.unshift(entry);
+        if (bmiHistory.length > 10) {
+            bmiHistory = bmiHistory.slice(0, 10);
+        }
+        
+        localStorage.setItem('bmiHistory', JSON.stringify(bmiHistory));
+    }
+
+    // Save results
+    function saveResults() {
+        if (bmiHistory.length === 0) {
+            showNotification('No results to save. Calculate your BMI first.', 'error');
+            return;
+        }
+        
+        const latest = bmiHistory[0];
+        const dataStr = `BMI Results:\nDate: ${new Date(latest.date).toLocaleString()}\nBMI: ${latest.bmi}\nWeight: ${latest.weight} kg\nHeight: ${latest.height} m\nAge: ${latest.age}\nGender: ${latest.gender}`;
+        
+        // Create download link
+        const blob = new Blob([dataStr], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `bmi-results-${new Date().toISOString().split('T')[0]}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        showNotification('Results saved successfully!', 'success');
+    }
+
+    // Show history modal
+    function showHistory() {
+        const modal = document.getElementById('history-modal');
+        const content = document.getElementById('history-content');
+        
+        if (bmiHistory.length === 0) {
+            content.innerHTML = `
+                <div class="text-center py-8">
+                    <i class="fas fa-history text-4xl text-gray-500 mb-4"></i>
+                    <p class="text-gray-400">No BMI history found</p>
+                </div>
+            `;
+        } else {
+            let historyHTML = '';
+            bmiHistory.forEach((entry, index) => {
+                const date = new Date(entry.date);
+                const category = getBMICategory(parseFloat(entry.bmi));
+                
+                historyHTML += `
+                    <div class="info-card p-4 rounded-lg">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="flex items-center">
+                                <span class="text-white font-bold text-lg mr-3">${entry.bmi}</span>
+                                <span class="${category.class} text-xs px-2 py-1 rounded-full">${category.name}</span>
+                            </div>
+                            <span class="text-gray-400 text-sm">${date.toLocaleDateString()}</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-sm">
+                            <div class="text-gray-300">Weight: ${entry.weight} kg</div>
+                            <div class="text-gray-300">Height: ${entry.height} m</div>
+                            <div class="text-gray-300">Age: ${entry.age}</div>
+                        </div>
+                        <div class="flex justify-between items-center mt-3">
+                            <span class="text-gray-400 text-xs">${entry.gender === 'male' ? 'Male' : 'Female'}</span>
+                            <button onclick="deleteHistoryEntry(${index})" class="text-gray-400 hover:text-red-400">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            content.innerHTML = historyHTML;
+        }
+        
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    // Close history modal
+    function closeHistory() {
+        document.getElementById('history-modal').classList.add('hidden');
+        document.getElementById('history-modal').classList.remove('flex');
+    }
+
+    // Delete history entry
+    function deleteHistoryEntry(index) {
+        bmiHistory.splice(index, 1);
+        localStorage.setItem('bmiHistory', JSON.stringify(bmiHistory));
+        showHistory(); // Refresh display
+        showNotification('History entry deleted', 'info');
+    }
+
+    // Clear all history
+    function clearHistory() {
+        if (confirm('Are you sure you want to clear all BMI history?')) {
+            bmiHistory = [];
+            localStorage.removeItem('bmiHistory');
+            closeHistory();
+            showNotification('All history cleared', 'info');
+        }
+    }
+
+    // Get BMI category for display
+    function getBMICategory(bmi) {
+        if (bmi < 18.5) return { name: 'Underweight', class: 'bmi-underweight' };
+        if (bmi < 25) return { name: 'Normal', class: 'bmi-normal' };
+        if (bmi < 30) return { name: 'Overweight', class: 'bmi-overweight' };
+        if (bmi < 35) return { name: 'Obese', class: 'bmi-obese' };
+        return { name: 'Extreme Obese', class: 'bmi-extreme-obese' };
+    }
+
+    // Notification function
+    function showNotification(message, type) {
+        const notification = document.createElement('div');
+        notification.className = `fixed top-4 right-4 px-6 py-3 rounded-lg shadow-lg z-50 transform transition-transform duration-300 ${
+            type === 'success' ? 'bg-gym-success/90' : 
+            type === 'error' ? 'bg-red-500/90' : 'bg-gym-highlight/90'
+        }`;
+        notification.innerHTML = `
+            <div class="flex items-center gap-3">
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} text-white"></i>
+                <span class="text-white font-medium">${message}</span>
+            </div>
+        `;
+        
+        document.body.appendChild(notification);
+        
+        // Remove after 3 seconds
+        setTimeout(() => {
+            notification.style.transform = 'translateX(100%)';
+            setTimeout(() => notification.remove(), 300);
+        }, 3000);
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set up input event listeners for real-time updates
+        document.getElementById('weight-kg').addEventListener('input', function() {
+            document.getElementById('weight-kg-slider').value = this.value;
+            document.getElementById('weight-kg-value').textContent = this.value;
+        });
+        
+        document.getElementById('height-cm').addEventListener('input', function() {
+            document.getElementById('height-cm-slider').value = this.value;
+            document.getElementById('height-cm-value').textContent = this.value;
+        });
+        
+        document.getElementById('weight-lbs').addEventListener('input', function() {
+            document.getElementById('weight-lbs-slider').value = this.value;
+            document.getElementById('weight-lbs-value').textContent = this.value;
+        });
+        
+        document.getElementById('height-ft').addEventListener('input', updateImperialHeight);
+        document.getElementById('height-in').addEventListener('input', updateImperialHeight);
+        
+        function updateImperialHeight() {
+            const feet = parseFloat(document.getElementById('height-ft').value) || 0;
+            const inches = parseFloat(document.getElementById('height-in').value) || 0;
+            const totalInches = (feet * 12) + inches;
+            document.getElementById('height-inches-slider').value = totalInches;
+            document.getElementById('height-ft-value').textContent = feet;
+            document.getElementById('height-in-value').textContent = inches;
+        }
+        
+        // Auto-calculate on Enter key in input fields
+        const inputs = document.querySelectorAll('input[type="number"]');
+        inputs.forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    calculateBMI();
+                }
+            });
+        });
+        
+        // Calculate initial BMI on page load
+        setTimeout(() => {
+            calculateBMI();
+        }, 500);
+    });
+</script>
+
+</body>
+</html>

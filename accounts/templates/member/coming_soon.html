@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Coming Soon | EliteFit Gym</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://static.vecteezy.com/system/resources/thumbnails/017/764/451/small/universal-black-and-white-logo-with-the-image-of-a-sports-man-good-for-the-gym-vector.jpg">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gym-primary': '#1a202c',
+                        'gym-secondary': '#2d3748',
+                        'gym-accent': '#e53e3e',
+                        'gym-highlight': '#3182ce',
+                        'gym-success': '#38a169',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .dashboard-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .coming-soon-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .coming-soon-card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .hover-scale {
+            transition: transform 0.2s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #e53e3e 0%, #dd6b20 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(229, 62, 62, 0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(229, 62, 62, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(229, 62, 62, 0);
+            }
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+        
+        .countdown-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .typing-animation {
+            overflow: hidden;
+            border-right: 2px solid #e53e3e;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .15em;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #e53e3e }
+        }
+    </style>
+</head>
+<body class="dashboard-bg min-h-screen flex items-center justify-center p-6">
+
+<div class="w-full max-w-4xl">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+        <div class="flex items-center gap-4">
+            <div class="h-12 w-12 rounded-full bg-gradient-to-br from-gym-accent to-orange-600 flex items-center justify-center">
+                <i class="fas fa-bolt text-white text-xl"></i>
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold text-white">EliteFit Gym</h1>
+                <p class="text-gray-300 text-sm">Premium Fitness Management</p>
+            </div>
+        </div>
+        <a href="/member-dashboard"
+           class="btn-secondary text-gray-300 hover:text-white px-4 py-2 rounded-lg hover-scale flex items-center gap-2">
+            <i class="fas fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Main Coming Soon Card -->
+    <div class="coming-soon-card rounded-2xl overflow-hidden">
+        <!-- Header Section -->
+        <div class="bg-gradient-to-r from-gym-primary via-gym-secondary to-gym-primary p-8 md:p-12 text-white relative overflow-hidden">
+            <!-- Animated Background Elements -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-gym-accent/10 to-transparent rounded-full -translate-y-32 translate-x-32"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-gym-highlight/5 to-transparent rounded-full -translate-x-64 translate-y-64"></div>
+            
+            <div class="relative z-10">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-8">
+                    <div class="flex-1">
+                        <h1 class="text-4xl md:text-5xl font-bold mb-4 typing-animation">
+                            Coming Soon
+                        </h1>
+                        <p class="text-gray-300 text-lg mb-6">
+                            We're working hard to bring you an amazing new feature that will revolutionize how you manage your gym.
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <div class="pulse-animation h-4 w-4 rounded-full bg-gym-accent"></div>
+                            <span class="text-gym-accent font-medium">Under Active Development</span>
+                        </div>
+                    </div>
+                    <div class="float-animation">
+                        <div class="h-40 w-40 md:h-48 md:w-48 rounded-full bg-gradient-to-br from-gym-accent to-orange-600 flex items-center justify-center border-4 border-gym-accent/30">
+                            <i class="fas fa-cogs text-white text-5xl md:text-6xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center mt-8">
+        <div class="flex items-center justify-center gap-6 mb-4">
+            <a href="#" class="text-gray-400 hover:text-white transition duration-200">
+                <i class="fab fa-twitter text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition duration-200">
+                <i class="fab fa-facebook text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition duration-200">
+                <i class="fab fa-instagram text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition duration-200">
+                <i class="fab fa-linkedin text-xl"></i>
+            </a>
+        </div>
+        <p class="text-sm text-gray-500">
+            <i class="fas fa-shield mr-1 text-gym-highlight"></i>
+            EliteFit Gym Management System © 2024
+        </p>
+        <p class="text-xs text-gray-600 mt-2">
+            Building the future of fitness management
+        </p>
+    </div>
+</div>
+
+<script>
+
+    
+
+    
+
+    
+    // Contact Support Function
+    function contactSupport() {
+        alert('Support Contact:\n\nEmail: support@elitefitgym.com\nPhone: 1-800-ELITE-FIT\nHours: Mon-Fri 9AM-6PM EST');
+    }
+    
+    // Initialize everything when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        
+        setTimeout(animateProgress, 1000);
+        
+        // Add typing animation restart
+        setTimeout(() => {
+            const typingElement = document.querySelector('.typing-animation');
+            if (typingElement) {
+                typingElement.style.animation = 'none';
+                setTimeout(() => {
+                    typingElement.style.animation = 'typing 3.5s steps(40, end), blink-caret .75s step-end infinite';
+                }, 100);
+            }
+        }, 4000);
+    });
+</script>
+
+</body>
+</html>

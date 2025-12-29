@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - EliteFit Gym</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://static.vecteezy.com/system/resources/thumbnails/017/764/451/small/universal-black-and-white-logo-with-the-image-of-a-sports-man-good-for-the-gym-vector.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+        }
+        
+        .register-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .input-field {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            color: white;
+        }
+        
+        .input-field:focus {
+            border-color: #e53e3e;
+            box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.2);
+            background: rgba(255, 255, 255, 0.12);
+        }
+        
+        .input-field::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .select-field {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            color: white;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+        }
+        
+        .select-field:focus {
+            border-color: #e53e3e;
+            box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.2);
+            background: rgba(255, 255, 255, 0.12);
+        }
+        
+        .select-field option {
+            background: #1a202c;
+            color: white;
+        }
+        
+        .btn-register {
+            background: linear-gradient(90deg, #e53e3e 0%, #dd6b20 100%);
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(229, 62, 62, 0.3);
+        }
+        
+        .role-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .role-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .role-option.active {
+            background: rgba(229, 62, 62, 0.2);
+            border-color: #e53e3e;
+            box-shadow: 0 5px 15px rgba(229, 62, 62, 0.2);
+        }
+        
+        .password-strength {
+            height: 4px;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .password-strength.weak {
+            background: #e53e3e;
+            width: 25%;
+        }
+        
+        .password-strength.medium {
+            background: #f59e0b;
+            width: 50%;
+        }
+        
+        .password-strength.good {
+            background: #3182ce;
+            width: 75%;
+        }
+        
+        .password-strength.strong {
+            background: #38a169;
+            width: 100%;
+        }
+        
+        .requirement-item {
+            transition: all 0.3s ease;
+        }
+        
+        .requirement-item.valid {
+            color: #38a169;
+        }
+        
+        .requirement-item.invalid {
+            color: #e53e3e;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    
+    <div class="register-container rounded-2xl p-8 w-full max-w-lg">
+        <!-- Logo -->
+        <div class="flex justify-center mb-8">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h1 class="text-3xl font-bold text-white">ELITEFIT<span class="text-red-600">GYM</span></h1>
+            </div>
+        </div>
+        
+        <!-- Title -->
+        <h2 class="text-2xl font-bold text-center text-white mb-2">Create Your Account</h2>
+        <p class="text-gray-400 text-center mb-8">Join EliteFit Gym and start your fitness journey today</p>
+        
+        <!-- Registration Form -->
+        <form method="post" id="registerForm" class="space-y-6">
+            {% csrf_token %}
+            
+            <!-- Email Input -->
+            <div>
+                <label class="block text-gray-300 text-sm font-medium mb-2">Email Address</label>
+                <input 
+                    type="email" 
+                    name="email" 
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                    class="input-field w-full px-4 py-3 rounded-lg placeholder-gray-500 focus:outline-none"
+                >
+                <p class="text-xs text-gray-400 mt-1">We'll never share your email with anyone else.</p>
+            </div>
+            
+            <!-- Password Input -->
+            <div>
+                <label class="block text-gray-300 text-sm font-medium mb-2">Password</label>
+                <div class="relative">
+                    <input 
+                        type="password" 
+                        name="password" 
+                        id="password"
+                        placeholder="Create a strong password"
+                        required
+                        class="input-field w-full px-4 py-3 rounded-lg placeholder-gray-500 focus:outline-none pr-10"
+                    >
+                    <button type="button" id="togglePassword" class="absolute right-3 top-3 text-gray-400 hover:text-white">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <br>
+            
+            <!-- Confirm Password -->
+            <div>
+                <label class="block text-gray-300 text-sm font-medium mb-2">Confirm Password</label>
+                <div class="relative">
+                    <input 
+                        type="password" 
+                        name="confirm_password" 
+                        id="confirmPassword"
+                        placeholder="Re-enter your password"
+                        required
+                        class="input-field w-full px-4 py-3 rounded-lg placeholder-gray-500 focus:outline-none pr-10"
+                    >
+                    <div id="passwordMatch" class="absolute right-3 top-3 hidden">
+                        <i class="fas fa-check text-green-500"></i>
+                    </div>
+                </div>
+                <p id="matchMessage" class="text-xs mt-1"></p>
+            </div>
+            <br>
+            <!-- Role Selection -->
+            <div>
+                <label class="block text-gray-300 text-sm font-medium mb-3">Select Your Role</label>
+                
+                
+                
+                <!-- Hidden Select Input -->
+                <select name="role" id="roleSelect" required class="select-field w-full px-4 py-3 rounded-lg focus:outline-none">
+                    <option value="" disabled selected>Select your role</option>
+                    <option value="admin">Admin</option>
+                    <option value="trainer">Trainer</option>
+                    <option value="member">Member</option>
+                </select>
+            </div>
+            <br>
+            <!-- Terms & Conditions -->
+            <div class="flex items-start">
+                <input 
+                    type="checkbox" 
+                    id="terms" 
+                    name="terms"
+                    required
+                    class="mt-1 mr-2 h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300 rounded"
+                >
+                <label for="terms" class="text-sm text-gray-300">
+                    I agree to the <a href="#" class="text-red-400 hover:text-red-300">Terms of Service</a> and <a href="#" class="text-red-400 hover:text-red-300">Privacy Policy</a>
+                </label>
+            </div>
+            <br>
+            
+            <!-- Register Button -->
+            <button 
+                type="submit" 
+                id="registerButton"
+                class="btn-register w-full py-3 rounded-lg text-white font-semibold flex items-center justify-center"
+            >
+                <i class="fas fa-user-plus mr-2"></i>
+                Create Account
+            </button>
+            
+            
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Password visibility toggle
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = togglePassword.querySelector('i');
+            
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                // Toggle eye icon
+                if (type === 'text') {
+                    eyeIcon.classList.remove('fa-eye');
+                    eyeIcon.classList.add('fa-eye-slash');
+                } else {
+                    eyeIcon.classList.remove('fa-eye-slash');
+                    eyeIcon.classList.add('fa-eye');
+                }
+            });
+            
+            // Role selection
+            const roleOptions = document.querySelectorAll('.role-option');
+            const roleSelect = document.getElementById('roleSelect');
+            
+            roleOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const role = this.getAttribute('data-role');
+                    
+                    // Remove active class from all options
+                    roleOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Add active class to clicked option
+                    this.classList.add('active');
+                    
+                    // Update hidden select value
+                    roleSelect.value = role;
+                    
+                    // Show role description
+                    showRoleDescription(role);
+                });
+            });
+            
+            // Show role description function
+            function showRoleDescription(role) {
+                const descriptions = {
+                    'admin': 'You will have full system access including user management, analytics, and system configuration.',
+                    'trainer': 'You will be able to create workout plans, track member progress, and schedule training sessions.',
+                    'member': 'You will have access to workout plans, progress tracking, and booking sessions with trainers.'
+                };
+                
+                if (descriptions[role]) {
+                    // For demo purposes, we'll show an alert
+                    // In a real app, you could update a description section
+                    console.log(`Selected role: ${role} - ${descriptions[role]}`);
+                }
+            }
+            
+            // Password strength checker
+            const passwordInput = document.getElementById('password');
+            const strengthBar = document.getElementById('passwordStrength');
+            const strengthText = document.getElementById('strengthText');
+            
+            // Requirements elements
+            const reqLength = document.getElementById('reqLength');
+            const reqUppercase = document.getElementById('reqUppercase');
+            const reqLowercase = document.getElementById('reqLowercase');
+            const reqNumber = document.getElementById('reqNumber');
+            
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                let strength = 0;
+                
+                // Check length
+                if (password.length >= 8) {
+                    strength++;
+                    updateRequirement(reqLength, true);
+                } else {
+                    updateRequirement(reqLength, false);
+                }
+                
+                // Check uppercase
+                if (/[A-Z]/.test(password)) {
+                    strength++;
+                    updateRequirement(reqUppercase, true);
+                } else {
+                    updateRequirement(reqUppercase, false);
+                }
+                
+                // Check lowercase
+                if (/[a-z]/.test(password)) {
+                    strength++;
+                    updateRequirement(reqLowercase, true);
+                } else {
+                    updateRequirement(reqLowercase, false);
+                }
+                
+                // Check number
+                if (/[0-9]/.test(password)) {
+                    strength++;
+                    updateRequirement(reqNumber, true);
+                } else {
+                    updateRequirement(reqNumber, false);
+                }
+                
+                // Check special character (bonus)
+                if (/[^A-Za-z0-9]/.test(password)) {
+                    strength++;
+                }
+                
+                // Update strength indicator
+                updateStrengthIndicator(strength);
+            });
+            
+            function updateRequirement(element, isValid) {
+                if (isValid) {
+                    element.classList.remove('invalid');
+                    element.classList.add('valid');
+                    element.querySelector('i').classList.remove('fa-times');
+                    element.querySelector('i').classList.add('fa-check');
+                } else {
+                    element.classList.remove('valid');
+                    element.classList.add('invalid');
+                    element.querySelector('i').classList.remove('fa-check');
+                    element.querySelector('i').classList.add('fa-times');
+                }
+            }
+            
+            function updateStrengthIndicator(strength) {
+                // Remove all classes
+                strengthBar.classList.remove('weak', 'medium', 'good', 'strong');
+                
+                if (strength <= 1) {
+                    strengthBar.classList.add('weak');
+                    strengthText.textContent = 'Weak';
+                    strengthText.style.color = '#e53e3e';
+                } else if (strength <= 2) {
+                    strengthBar.classList.add('medium');
+                    strengthText.textContent = 'Medium';
+                    strengthText.style.color = '#f59e0b';
+                } else if (strength <= 3) {
+                    strengthBar.classList.add('good');
+                    strengthText.textContent = 'Good';
+                    strengthText.style.color = '#3182ce';
+                } else {
+                    strengthBar.classList.add('strong');
+                    strengthText.textContent = 'Strong';
+                    strengthText.style.color = '#38a169';
+                }
+            }
+            
+            // Password confirmation check
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const passwordMatchIcon = document.getElementById('passwordMatch');
+            const matchMessage = document.getElementById('matchMessage');
+            
+            confirmPasswordInput.addEventListener('input', function() {
+                const password = passwordInput.value;
+                const confirmPassword = this.value;
+                
+                if (confirmPassword === '') {
+                    passwordMatchIcon.classList.add('hidden');
+                    matchMessage.textContent = '';
+                    matchMessage.style.color = '';
+                } else if (password === confirmPassword) {
+                    passwordMatchIcon.classList.remove('hidden');
+                    matchMessage.textContent = 'Passwords match!';
+                    matchMessage.style.color = '#38a169';
+                } else {
+                    passwordMatchIcon.classList.add('hidden');
+                    matchMessage.textContent = 'Passwords do not match';
+                    matchMessage.style.color = '#e53e3e';
+                }
+            });
+            
+            // Form submission
+            const registerForm = document.getElementById('registerForm');
+            const registerButton = document.getElementById('registerButton');
+            
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const email = document.getElementById('email').value;
+                const password = passwordInput.value;
+                const confirmPassword = confirmPasswordInput.value;
+                const role = roleSelect.value;
+                const terms = document.getElementById('terms').checked;
+                
+                // Validation
+                if (!email || !password || !confirmPassword || !role || !terms) {
+                    alert('Please fill in all required fields and accept the terms.');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match. Please check and try again.');
+                    return;
+                }
+                
+                if (password.length < 8) {
+                    alert('Password must be at least 8 characters long.');
+                    return;
+                }
+                
+                // Disable button and show loading
+                registerButton.disabled = true;
+                registerButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Creating Account...';
+                
+                // Simulate API call (in real app, this would be actual form submission)
+                setTimeout(() => {
+                    // Demo success message
+                    alert(`Account created successfully!\n\nEmail: ${email}\nRole: ${role}\n\nYou will now be redirected to login.`);
+                    
+                    // Reset form and button
+                    registerForm.reset();
+                    roleOptions.forEach(opt => opt.classList.remove('active'));
+                    strengthBar.className = 'password-strength weak';
+                    strengthText.textContent = 'Weak';
+                    passwordMatchIcon.classList.add('hidden');
+                    matchMessage.textContent = '';
+                    
+                    // Reset requirements
+                    [reqLength, reqUppercase, reqLowercase, reqNumber].forEach(req => {
+                        req.classList.remove('valid');
+                        req.classList.add('invalid');
+                        req.querySelector('i').classList.remove('fa-check');
+                        req.querySelector('i').classList.add('fa-times');
+                    });
+                    
+                    // Reset button
+                    registerButton.disabled = false;
+                    registerButton.innerHTML = '<i class="fas fa-user-plus mr-2"></i> Create Account';
+                    
+                    // In a real app, you would redirect to login page
+                    // window.location.href = "{% url 'login' %}";
+                    
+                }, 1500);
+            });
+            
+            // Auto-select member role by default
+            setTimeout(() => {
+                const memberOption = document.querySelector('.role-option[data-role="member"]');
+                if (memberOption) {
+                    memberOption.click();
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>

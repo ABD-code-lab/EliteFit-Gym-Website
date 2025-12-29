@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Membership Plan | EliteFit Gym</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://static.vecteezy.com/system/resources/thumbnails/017/764/451/small/universal-black-and-white-logo-with-the-image-of-a-sports-man-good-for-the-gym-vector.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gym-primary': '#1a202c',
+                        'gym-secondary': '#2d3748',
+                        'gym-accent': '#e53e3e',
+                        'gym-highlight': '#3182ce',
+                        'gym-success': '#38a169',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .dashboard-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .form-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .form-card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .hover-scale {
+            transition: transform 0.2s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #e53e3e 0%, #dd6b20 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(229, 62, 62, 0.3);
+        }
+        
+        .form-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: rgba(229, 62, 62, 0.5);
+            box-shadow: 0 0 0 2px rgba(229, 62, 62, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .success-card {
+            background: rgba(56, 161, 105, 0.15);
+            border: 1px solid rgba(56, 161, 105, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        .back-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+    </style>
+</head>
+<body class="dashboard-bg min-h-screen p-6 flex items-center justify-center">
+
+<div class="w-full max-w-2xl">
+    <!-- Back Button -->
+    <div class="mb-6">
+        <a href="{% url 'list_plans' %}" class="back-btn text-gray-300 hover:text-white hover-scale inline-flex items-center gap-2 px-4 py-2 rounded-lg transition duration-200">
+            <i class="fas fa-arrow-left"></i>
+            Back to Plans
+        </a>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card rounded-2xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-gym-primary via-gym-secondary to-gym-primary p-8 text-white">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2">Add New Membership Plan</h1>
+                    <p class="text-gray-300 opacity-90">Create a new subscription plan for EliteFit Gym</p>
+                </div>
+                <div class="h-16 w-16 rounded-full bg-gradient-to-br from-gym-accent to-orange-600 flex items-center justify-center border border-gym-accent/30">
+                    <i class="fas fa-crown text-2xl text-white"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Content -->
+        <div class="p-8">
+            <form method="POST" class="space-y-8">
+                {% csrf_token %}
+
+                <!-- Plan Name -->
+                <div>
+                    <label for="plan_name" class="block text-gray-300 font-semibold mb-3">
+                        <i class="fas fa-crown mr-2 text-gym-accent"></i>
+                        Plan Name:
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-id-card text-gray-400"></i>
+                        </div>
+                        <input type="text" 
+                               name="plan_name" 
+                               id="plan_name" 
+                               required
+                               class="form-input w-full pl-10 pr-4 py-3 rounded-lg outline-none"
+                               placeholder="Enter plan name (e.g., Premium Plan)">
+                    </div>
+                    <p class="mt-2 text-sm text-gray-400">Choose a descriptive name for your membership plan</p>
+                </div>
+
+                <!-- Plan Price -->
+                <div>
+                    <label for="plan_price" class="block text-gray-300 font-semibold mb-3">
+                        <i class="fas fa-tag mr-2 text-gym-accent"></i>
+                        Plan Price (PKR):
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-gray-400">₨</span>
+                        </div>
+                        <input type="number" 
+                               name="plan_price" 
+                               id="plan_price" 
+                               required
+                               min="0"
+                               step="100"
+                               class="form-input w-full pl-10 pr-4 py-3 rounded-lg outline-none"
+                               placeholder="Enter monthly price">
+                    </div>
+                    <p class="mt-2 text-sm text-gray-400">Enter the monthly subscription amount in Pakistani Rupees</p>
+                </div>
+
+                <!-- Manufacture Date -->
+                <div>
+                    <label for="manufacture_date" class="block text-gray-300 font-semibold mb-3">
+                        <i class="fas fa-calendar-plus mr-2 text-gym-accent"></i>
+                        Created Date:
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-calendar text-gray-400"></i>
+                        </div>
+                        <input type="date" 
+                               name="manufacture_date" 
+                               id="manufacture_date" 
+                               required
+                               class="form-input w-full pl-10 pr-4 py-3 rounded-lg outline-none">
+                    </div>
+                    <p class="mt-2 text-sm text-gray-400">Date when this plan is created</p>
+                </div>
+
+                <!-- Updated Date -->
+                <div>
+                    <label for="updated_date" class="block text-gray-300 font-semibold mb-3">
+                        <i class="fas fa-history mr-2 text-gym-accent"></i>
+                        Last Updated Date:
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-clock text-gray-400"></i>
+                        </div>
+                        <input type="date" 
+                               name="updated_date" 
+                               id="updated_date" 
+                               required
+                               class="form-input w-full pl-10 pr-4 py-3 rounded-lg outline-none">
+                    </div>
+                    <p class="mt-2 text-sm text-gray-400">Date when this plan was last modified</p>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <button type="submit" 
+                            class="btn-primary text-white font-semibold py-3 px-6 rounded-lg hover-scale focus:outline-none flex-1">
+                        <i class="fas fa-plus-circle mr-2"></i>
+                        Add Membership Plan
+                    </button>
+                    <button type="reset" 
+                            class="back-btn text-gray-300 font-semibold py-3 px-6 rounded-lg hover-scale focus:outline-none flex-1">
+                        <i class="fas fa-redo mr-2"></i>
+                        Reset Form
+                    </button>
+                </div>
+            </form>
+
+            <!-- Success Message -->
+            {% if success %}
+            <div class="success-card mt-8 p-4 rounded-lg">
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle text-gym-success text-xl mr-3"></i>
+                    <div>
+                        <p class="text-green-300 font-medium">{{ success }}</p>
+                        <p class="text-green-400 text-sm mt-1">The membership plan has been added successfully!</p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Additional Info -->
+            <div class="mt-8 pt-6 border-t border-gray-700/50">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-lightbulb text-gym-highlight text-lg"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-gray-400">
+                            <span class="font-semibold text-gray-300">Tip:</span> 
+                            Create clear and attractive plan names. Consider adding descriptions of benefits 
+                            for each plan to help members make informed choices.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Plan Types Reference -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+        <div class="form-card p-4 rounded-xl">
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-full bg-gym-accent/20 flex items-center justify-center">
+                    <i class="fas fa-star text-gym-accent"></i>
+                </div>
+                <div>
+                    <p class="text-white font-medium">Premium Plans</p>
+                    <p class="text-gray-400 text-sm">Full access, personal training</p>
+                </div>
+            </div>
+        </div>
+        <div class="form-card p-4 rounded-xl">
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-full bg-gym-highlight/20 flex items-center justify-center">
+                    <i class="fas fa-check-circle text-gym-highlight"></i>
+                </div>
+                <div>
+                    <p class="text-white font-medium">Standard Plans</p>
+                    <p class="text-gray-400 text-sm">Basic gym access</p>
+                </div>
+            </div>
+        </div>
+        <div class="form-card p-4 rounded-xl">
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-full bg-gym-success/20 flex items-center justify-center">
+                    <i class="fas fa-user text-gym-success"></i>
+                </div>
+                <div>
+                    <p class="text-white font-medium">Basic Plans</p>
+                    <p class="text-gray-400 text-sm">Limited access</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center mt-8">
+        <p class="text-sm text-gray-500">
+            <i class="fas fa-shield mr-1 text-gym-highlight"></i>
+            All membership plans are automatically added to the active plan list
+        </p>
+        <p class="text-xs text-gray-600 mt-2">
+            EliteFit Gym Management System © 2024
+        </p>
+    </div>
+</div>
+
+<script>
+    // Set today's date as default for date fields
+    document.addEventListener('DOMContentLoaded', function() {
+        const today = new Date().toISOString().split('T')[0];
+        
+        // Set manufacture date to today
+        const manufactureDate = document.getElementById('manufacture_date');
+        if (manufactureDate && !manufactureDate.value) {
+            manufactureDate.value = today;
+        }
+        
+        // Set updated date to today
+        const updatedDate = document.getElementById('updated_date');
+        if (updatedDate && !updatedDate.value) {
+            updatedDate.value = today;
+        }
+        
+        // Add input validation
+        const planPrice = document.getElementById('plan_price');
+        if (planPrice) {
+            planPrice.addEventListener('input', function() {
+                if (this.value < 0) {
+                    this.value = 0;
+                }
+                
+                // Format price display
+                const formatted = new Intl.NumberFormat('en-PK').format(this.value);
+                const display = document.createElement('div');
+                display.className = 'text-xs text-gym-success mt-1';
+                display.id = 'price-display';
+                
+                const existingDisplay = document.getElementById('price-display');
+                if (existingDisplay) existingDisplay.remove();
+                
+                if (this.value) {
+                    display.innerHTML = `Price: ₨${formatted} per month`;
+                    this.parentNode.appendChild(display);
+                }
+            });
+        }
+        
+        // Add character counter for plan name
+        const planName = document.getElementById('plan_name');
+        if (planName) {
+            planName.addEventListener('input', function() {
+                const counter = document.createElement('div');
+                counter.className = 'text-xs text-gray-400 mt-1';
+                counter.id = 'name-counter';
+                
+                const existingCounter = document.getElementById('name-counter');
+                if (existingCounter) existingCounter.remove();
+                
+                counter.innerHTML = `${this.value.length}/50 characters`;
+                this.parentNode.appendChild(counter);
+            });
+        }
+    });
+</script>
+</body>
+</html>

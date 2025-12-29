@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - EliteFit Gym</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://static.vecteezy.com/system/resources/thumbnails/017/764/451/small/universal-black-and-white-logo-with-the-image-of-a-sports-man-good-for-the-gym-vector.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gym-primary': '#1a202c',
+                        'gym-secondary': '#2d3748',
+                        'gym-accent': '#e53e3e',
+                        'gym-highlight': '#3182ce',
+                        'gym-success': '#38a169',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .sidebar-transition {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-scale {
+            transition: transform 0.2s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: translateY(-2px);
+        }
+        
+        .dashboard-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .stats-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .activity-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .activity-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .quick-action {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .quick-action:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(229, 62, 62, 0.3);
+            transform: translateX(5px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #e53e3e 0%, #dd6b20 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(229, 62, 62, 0.3);
+        }
+    </style>
+</head>
+<body class="dashboard-bg text-white">
+    <!-- Main Container -->
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar-transition bg-gym-primary w-64 flex flex-col flex-shrink-0">
+            <!-- Sidebar Header -->
+            <div class="p-6 border-b border-gray-700">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-gym-accent flex items-center justify-center">
+                        <i class="fas fa-crown text-white"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h2 class="text-xl font-bold">Admin Panel</h2>
+                        <p class="text-gray-400 text-sm">Super Administrator</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar Navigation -->
+            <nav class="flex-1 p-4 overflow-y-auto">
+                <!-- Dashboard Section -->
+                <div class="mb-6">
+                    <h3 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-3">Main</h3>
+                    <ul>
+                        <li>
+                            <a href="#dashboard" class="flex items-center p-3 rounded-lg bg-gym-accent text-white mb-2 hover:bg-red-700 transition-colors">
+                                <i class="fas fa-chart-line w-5 mr-3"></i>
+                                <span>Analytics Dashboard</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Management Section -->
+                <div class="mb-6">
+                    <h3 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-3">Management</h3>
+                    <ul>
+                        <li>
+                            <a href="/profile-update" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gym-secondary mb-2 transition-colors">
+                                <i class="fas fa-user-cog w-5 mr-3"></i>
+                                <span>Update Profile</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'register' %}" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gym-secondary mb-2 transition-colors">
+                                <i class="fas fa-users w-5 mr-3"></i>
+                                <span>Add Members</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'register' %}" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gym-secondary mb-2 transition-colors">
+                                <i class="fas fa-dumbbell w-5 mr-3"></i>
+                                <span>Add Trainers</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/list-plans" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gym-secondary mb-2 transition-colors">
+                                <i class="fas fa-credit-card w-5 mr-3"></i>
+                                <span>Membership Plans</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/assign-trainer" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gym-secondary mb-2 transition-colors">
+                                <i class="fas fa-handshake w-5 mr-3"></i>
+                                <span>Assign Trainers</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/view-trainer-attendance" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gym-secondary mb-2 transition-colors">
+                                <i class="fas fa-clipboard-check w-5 mr-3"></i>
+                                <span>Attendance Records</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Reports Section -->
+                <div class="mb-6">
+                    <h3 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-3">Reports</h3>
+                    <ul>
+                        <li>
+                            <a href="/coming-soon" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gym-secondary mb-2 transition-colors">
+                                <i class="fas fa-chart-pie w-5 mr-3"></i>
+                                <span>Performance Reports</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/coming-soon" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gym-secondary mb-2 transition-colors">
+                                <i class="fas fa-money-bill-wave w-5 mr-3"></i>
+                                <span>Financial Reports</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Settings Section -->
+                <div class="mb-6">
+                    <h3 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-3">Settings</h3>
+                    <ul>
+                        <li>
+                            <a href="/profile-update" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gym-secondary mb-2 transition-colors">
+                                <i class="fas fa-cog w-5 mr-3"></i>
+                                <span>System Settings</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'logout' %}" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-red-900/30 hover:text-red-300 transition-colors">
+                                <i class="fas fa-sign-out-alt w-5 mr-3"></i>
+                                <span>Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <!-- Sidebar Footer -->
+            <div class="p-4 border-t border-gray-700">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 rounded-full bg-gym-accent flex items-center justify-center">
+                        <i class="fas fa-user text-white"></i>
+                    </div>
+                    <div class="ml-3 flex-1">
+                        <p class="text-sm font-medium">Admin User</p>
+                        <a href="{% url 'register' %}" class="text-xs text-gray-400 hover:text-white transition-colors flex items-center mt-1">
+                            <i class="fas fa-user-plus mr-1"></i>
+                            Register a user
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Top Navigation -->
+            <header class="bg-gym-primary shadow-sm border-b border-gray-700 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <button id="sidebarToggle" class="text-gray-300 hover:text-white lg:hidden">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                        <h1 class="text-2xl font-bold text-white ml-4">Admin Dashboard</h1>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <!-- Notifications -->
+                        <div class="relative">
+                            <button class="text-gray-300 hover:text-white relative">
+                                <i class="fas fa-bell text-xl"></i>
+                                <span class="absolute -top-1 -right-1 bg-gym-accent text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Quick Stats -->
+                        <div class="hidden md:flex items-center space-x-4">
+                            <div class="text-center">
+                                <p class="text-xs text-gray-400">Active Members</p>
+                                <p class="font-bold text-white">{{total_members}}</p>
+                            </div>
+                            <div class="h-6 border-l border-gray-600"></div>
+                            <div class="text-center">
+                                <p class="text-xs text-gray-400">Today's Attendance</p>
+                                <p class="font-bold text-white">{{ trainers_present }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Main Content Area -->
+            <main class="flex-1 overflow-y-auto p-6">
+                <!-- Page Title and Actions -->
+                <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between">
+                    <div>
+                        <h2 class="text-3xl font-bold text-white">Analytics Dashboard</h2>
+                        <p class="text-gray-400">Welcome back, {{ request.user.email }}. Here's what's happening with your gym today.</p>
+                    </div>
+                    <div class="mt-4 md:mt-0">
+                        <button class="btn-primary text-white font-medium py-2 px-4 rounded-lg flex items-center">
+                            <i class="fas fa-download mr-2"></i>
+                            Generate Report
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- Total Members Card -->
+                    <div class="stats-card rounded-xl p-6 hover-scale border-l-4 border-gym-accent">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 text-sm">Total Members</p>
+                                <p class="text-3xl font-bold text-white mt-2">{{total_members}}</p>
+                                <p class="text-gym-success text-sm mt-1 flex items-center">
+                                    <i class="fas fa-arrow-up mr-1"></i>
+                                    12.5% from last month
+                                </p>
+                            </div>
+                            <div class="bg-gym-accent/20 p-3 rounded-full">
+                                <i class="fas fa-users text-gym-accent text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Active Trainers Card -->
+                    <div class="stats-card rounded-xl p-6 hover-scale border-l-4 border-gym-highlight">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 text-sm">Active Trainers</p>
+                                <p class="text-3xl font-bold text-white mt-2">{{total_trainers}}</p>
+                                <p class="text-gym-success text-sm mt-1 flex items-center">
+                                    <i class="fas fa-check-circle mr-1"></i>
+                                    All available
+                                </p>
+                            </div>
+                            <div class="bg-gym-highlight/20 p-3 rounded-full">
+                                <i class="fas fa-dumbbell text-gym-highlight text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Monthly Revenue Card -->
+                    <div class="stats-card rounded-xl p-6 hover-scale border-l-4 border-gym-success">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 text-sm">Monthly Revenue</p>
+                                <p class="text-3xl font-bold text-white mt-2">$24,580</p>
+                                <p class="text-gym-success text-sm mt-1 flex items-center">
+                                    <i class="fas fa-arrow-up mr-1"></i>
+                                    8.2% from last month
+                                </p>
+                            </div>
+                            <div class="bg-gym-success/20 p-3 rounded-full">
+                                <i class="fas fa-dollar-sign text-gym-success text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Attendance Rate Card -->
+                    <div class="stats-card rounded-xl p-6 hover-scale border-l-4 border-yellow-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 text-sm">Avg. Attendance Rate of Trainers</p>
+                                <p class="text-3xl font-bold text-white mt-2">78%</p>
+                                <p class="text-red-400 text-sm mt-1 flex items-center">
+                                    <i class="fas fa-arrow-down mr-1"></i>
+                                    2.1% from last week
+                                </p>
+                            </div>
+                            <div class="bg-yellow-500/20 p-3 rounded-full">
+                                <i class="fas fa-clipboard-check text-yellow-500 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Membership Summary Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- Membership Status -->
+                    <div class="stats-card rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-bold text-white">Membership Status</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 rounded-full bg-gym-accent mr-3"></div>
+                                    <span class="text-gray-300">Active Members</span>
+                                </div>
+                                <div class="text-white font-bold">{{total_members}}</div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 rounded-full bg-gym-highlight mr-3"></div>
+                                    <span class="text-gray-300">Inactive Members</span>
+                                </div>
+                                <div class="text-white font-bold">0</div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 rounded-full bg-gym-success mr-3"></div>
+                                    <span class="text-gray-300">New This Month</span>
+                                </div>
+                                <div class="text-white font-bold">{{total_members}}</div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500 mr-3"></div>
+                                    <span class="text-gray-300">Expiring Soon</span>
+                                </div>
+                                <div class="text-white font-bold">0</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Membership Plans Summary -->
+                    <div class="stats-card rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-bold text-white">Plan Distribution</h3>
+                            <div class="text-sm text-gray-400">Total: {{total_members}} members</div>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-300 text-sm">Premium Plan</span>
+                                    <span class="text-white text-sm font-bold">1</span>
+                                </div>
+                                <div class="w-full bg-gray-700 rounded-full h-2">
+                                    <div class="bg-gym-accent h-2 rounded-full" style="width: 42%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-300 text-sm">Standard Plan</span>
+                                    <span class="text-white text-sm font-bold">2</span>
+                                </div>
+                                <div class="w-full bg-gray-700 rounded-full h-2">
+                                    <div class="bg-gym-highlight h-2 rounded-full" style="width: 35%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-300 text-sm">Basic Plan</span>
+                                    <span class="text-white text-sm font-bold">0</span>
+                                </div>
+                                <div class="w-full bg-gray-700 rounded-full h-2">
+                                    <div class="bg-gym-success h-2 rounded-full" style="width: 18%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-300 text-sm">Trial Plan</span>
+                                    <span class="text-white text-sm font-bold">0</span>
+                                </div>
+                                <div class="w-full bg-gray-700 rounded-full h-2">
+                                    <div class="bg-yellow-500 h-2 rounded-full" style="width: 5%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity & Quick Actions -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Recent Activity -->
+                    <div class="lg:col-span-2 stats-card rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-white mb-6">Recent Activity</h3>
+                        <div class="space-y-4">
+                            <div class="activity-item rounded-lg p-4">
+                                <div class="flex items-start">
+                                    <div class="bg-gym-success/20 p-2 rounded-full mr-3">
+                                        <i class="fas fa-user-plus text-gym-success"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-white">New member registration</p>
+                                        <p class="text-gray-400 text-sm">John Doe joined with Premium Plan</p>
+                                        <p class="text-gray-500 text-xs mt-1">10 minutes ago</p>
+                                    </div>
+                                    <span class="bg-gym-success/20 text-gym-success text-xs px-2 py-1 rounded-full">New</span>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item rounded-lg p-4">
+                                <div class="flex items-start">
+                                    <div class="bg-gym-accent/20 p-2 rounded-full mr-3">
+                                        <i class="fas fa-dumbbell text-gym-accent"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-white">Trainer assigned</p>
+                                        <p class="text-gray-400 text-sm">Michael Scott assigned to Sarah Johnson</p>
+                                        <p class="text-gray-500 text-xs mt-1">2 hours ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item rounded-lg p-4">
+                                <div class="flex items-start">
+                                    <div class="bg-yellow-500/20 p-2 rounded-full mr-3">
+                                        <i class="fas fa-credit-card text-yellow-500"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-white">Membership renewal</p>
+                                        <p class="text-gray-400 text-sm">Robert Brown renewed Standard Plan</p>
+                                        <p class="text-gray-500 text-xs mt-1">5 hours ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item rounded-lg p-4">
+                                <div class="flex items-start">
+                                    <div class="bg-red-500/20 p-2 rounded-full mr-3">
+                                        <i class="fas fa-exclamation-triangle text-red-500"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-white">Membership expiration</p>
+                                        <p class="text-gray-400 text-sm">3 memberships expiring in next 7 days</p>
+                                        <p class="text-gray-500 text-xs mt-1">1 day ago</p>
+                                    </div>
+                                    <span class="bg-red-500/20 text-red-500 text-xs px-2 py-1 rounded-full">Alert</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="stats-card rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-white mb-6">Quick Actions</h3>
+                        <div class="space-y-4">
+                            <a href="/register" class="block quick-action rounded-lg p-4">
+                                <div class="flex items-center">
+                                    <div class="bg-gym-accent/20 p-2 rounded-full mr-3">
+                                        <i class="fas fa-user-plus text-gym-accent"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-white">Add New Member</p>
+                                        <p class="text-gray-400 text-sm">Register a new gym member</p>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-gray-500"></i>
+                                </div>
+                            </a>
+                            
+                            <a href="/trainer-member-list" class="block quick-action rounded-lg p-4">
+                                <div class="flex items-center">
+                                    <div class="bg-gym-highlight/20 p-2 rounded-full mr-3">
+                                        <i class="fas fa-handshake text-gym-highlight"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-white">Assign Trainer</p>
+                                        <p class="text-gray-400 text-sm">Assign trainer to a member</p>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-gray-500"></i>
+                                </div>
+                            </a>
+                            
+                            <a href="/list-plans" class="block quick-action rounded-lg p-4">
+                                <div class="flex items-center">
+                                    <div class="bg-gym-success/20 p-2 rounded-full mr-3">
+                                        <i class="fas fa-credit-card text-gym-success"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-white">Manage Plans</p>
+                                        <p class="text-gray-400 text-sm">Update membership plans & pricing</p>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-gray-500"></i>
+                                </div>
+                            </a>
+                            
+                            <a href="/view-trainer-attendance" class="block quick-action rounded-lg p-4">
+                                <div class="flex items-center">
+                                    <div class="bg-yellow-500/20 p-2 rounded-full mr-3">
+                                        <i class="fas fa-clipboard-check text-yellow-500"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-white">Check Attendance</p>
+                                        <p class="text-gray-400 text-sm">View today's attendance records</p>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-gray-500"></i>
+                                </div>
+                            </a>
+                            
+                            <a href="{% url 'register' %}" class="block quick-action rounded-lg p-4">
+                                <div class="flex items-center">
+                                    <div class="bg-gray-700 p-2 rounded-full mr-3">
+                                        <i class="fas fa-user-cog text-gray-300"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-white">Register User</p>
+                                        <p class="text-gray-400 text-sm">Add new admin/staff user</p>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-gray-500"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Sidebar on Mobile
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('hidden');
+            sidebar.classList.toggle('absolute');
+            sidebar.classList.toggle('z-50');
+            sidebar.classList.toggle('h-full');
+        });
+        
+        // Handle sidebar link clicks
+        document.querySelectorAll('aside a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if(this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const target = this.getAttribute('href').substring(1);
+                    
+                    // Update the active link
+                    document.querySelectorAll('aside a').forEach(a => {
+                        a.classList.remove('bg-gym-accent', 'text-white', 'hover:bg-red-700');
+                        a.classList.add('text-gray-300', 'hover:bg-gym-secondary');
+                    });
+                    
+                    this.classList.remove('text-gray-300', 'hover:bg-gym-secondary');
+                    this.classList.add('bg-gym-accent', 'text-white', 'hover:bg-red-700');
+                }
+            });
+        });
+        
+        // Set dashboard as active by default
+        document.querySelector('a[href="#dashboard"]').classList.remove('text-gray-300', 'hover:bg-gym-secondary');
+        document.querySelector('a[href="#dashboard"]').classList.add('bg-gym-accent', 'text-white', 'hover:bg-red-700');
+        
+        // Add click handlers for quick actions
+        document.querySelectorAll('.quick-action').forEach(action => {
+            action.addEventListener('click', function(e) {
+                if(this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const actionName = this.querySelector('.font-medium').textContent;
+                    alert(`Performing: ${actionName} (simulated)`);
+                }
+            });
+        });
+        
+        // Generate Report button
+        document.querySelector('.btn-primary').addEventListener('click', function() {
+            alert('Generating monthly report... (simulated)');
+            this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Generating...';
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-download mr-2"></i> Generate Report';
+                alert('Report generated successfully!');
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

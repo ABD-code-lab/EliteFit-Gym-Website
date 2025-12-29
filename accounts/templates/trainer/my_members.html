@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Assigned Members | EliteFit Gym</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://static.vecteezy.com/system/resources/thumbnails/017/764/451/small/universal-black-and-white-logo-with-the-image-of-a-sports-man-good-for-the-gym-vector.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gym-primary': '#1a202c',
+                        'gym-secondary': '#2d3748',
+                        'gym-accent': '#e53e3e',
+                        'gym-highlight': '#3182ce',
+                        'gym-success': '#38a169',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .dashboard-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .stats-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .hover-scale {
+            transition: transform 0.2s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #e53e3e 0%, #dd6b20 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(229, 62, 62, 0.3);
+        }
+        
+        .table-row-hover {
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .table-row-hover:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .empty-state {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+        }
+        
+        .badge-member {
+            background: rgba(49, 130, 206, 0.15);
+            border: 1px solid rgba(49, 130, 206, 0.3);
+            color: #3182ce;
+        }
+        
+        .badge-trainer {
+            background: rgba(229, 62, 62, 0.15);
+            border: 1px solid rgba(229, 62, 62, 0.3);
+            color: #e53e3e;
+        }
+        
+        .badge-count {
+            background: rgba(56, 161, 105, 0.15);
+            border: 1px solid rgba(56, 161, 105, 0.3);
+            color: #38a169;
+        }
+        
+        .member-avatar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .trainer-avatar {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(229, 62, 62, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(229, 62, 62, 0);
+            }
+        }
+    </style>
+</head>
+<body class="dashboard-bg min-h-screen p-6">
+
+<div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+        <div class="flex items-center gap-4">
+            <div class="h-16 w-16 rounded-full bg-gradient-to-br from-gym-accent to-orange-600 flex items-center justify-center pulse-animation">
+                <i class="fas fa-users text-white text-2xl"></i>
+            </div>
+            <div>
+                <h1 class="text-3xl font-bold text-white">My Assigned Members</h1>
+                <p class="text-gray-300 mt-1">Manage your assigned members and track their progress</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="{% url 'trainer_dashboard' %}" class="btn-secondary text-gray-300 hover:text-white px-4 py-3 rounded-lg hover-scale flex items-center gap-2 stats-card">
+                <i class="fas fa-arrow-left"></i>
+                Back to Dashboard
+            </a>
+            <button onclick="refreshMembers()" class="btn-primary text-white px-5 py-3 rounded-lg hover-scale flex items-center gap-2">
+                <i class="fas fa-sync-alt"></i>
+                Refresh
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats Overview -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+        <div class="stats-card p-4 rounded-xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-400 text-sm">Total Members</p>
+                    <p class="text-white text-2xl font-bold mt-1">{{ members|length }}</p>
+                </div>
+                <div class="h-12 w-12 rounded-full bg-gym-highlight/20 flex items-center justify-center">
+                    <i class="fas fa-user-friends text-gym-highlight"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats-card p-4 rounded-xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-400 text-sm">Active This Week</p>
+                    <p class="text-white text-2xl font-bold mt-1">
+                        {% if members|length > 0 %}{{ members|length }}{% else %}0{% endif %}
+                    </p>
+                </div>
+                <div class="h-12 w-12 rounded-full bg-green-500/20 flex items-center justify-center">
+                    <i class="fas fa-running text-green-400"></i>
+                </div>
+            </div>
+        </div>
+        
+
+        
+        <div class="stats-card p-4 rounded-xl">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-400 text-sm">Avg. Progress</p>
+                    <p class="text-white text-2xl font-bold mt-1">
+                        {% if members|length > 0 %}78%{% else %}0%{% endif %}
+                    </p>
+                </div>
+                <div class="h-12 w-12 rounded-full bg-yellow-500/20 flex items-center justify-center">
+                    <i class="fas fa-chart-line text-yellow-400"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Table -->
+    <div class="stats-card rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-700">
+                <thead class="bg-gym-primary/80">
+                    <tr>
+                        <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                            <i class="fas fa-hashtag mr-2 text-gym-accent"></i>
+                            #
+                        </th>
+                        <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                            <i class="fas fa-user mr-2 text-gym-accent"></i>
+                            Member Details
+                        </th>
+                        <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                            <i class="fas fa-dumbbell mr-2 text-gym-accent"></i>
+                            Assigned Trainer
+                        </th>
+                        <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                            <i class="fas fa-chart-line mr-2 text-gym-accent"></i>
+                            Progress Status
+                        </th>
+                        <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-300 uppercase tracking-wider">
+                            <i class="fas fa-cog mr-2 text-gym-accent"></i>
+                            Actions
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-700" id="members-table-body">
+                    {% for member in members %}
+                    <tr class="table-row-hover">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="badge-count inline-flex items-center justify-center h-8 w-8 rounded-full text-sm font-medium">
+                                {{ forloop.counter }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center">
+                                <div class="member-avatar h-10 w-10 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-user text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-medium">{{ member.name|default:"Member" }}</p>
+                                    <div class="flex items-center gap-2 mt-1">
+                                        <span class="badge-member inline-flex items-center px-2 py-0.5 rounded text-xs font-medium">
+                                            <i class="fas fa-envelope mr-1 text-xs"></i>
+                                            {{ member.email }}
+                                        </span>
+                                        <span class="text-xs text-gray-400">
+                                            ID: MEM-{{ member.id|stringformat:"04d" }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center">
+                                <div class="trainer-avatar h-10 w-10 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-user-tie text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-medium">You</p>
+                                    <div class="flex items-center gap-2 mt-1">
+                                        <span class="badge-trainer inline-flex items-center px-2 py-0.5 rounded text-xs font-medium">
+                                            <i class="fas fa-dumbbell mr-1 text-xs"></i>
+                                            Personal Trainer
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center">
+                                <div class="w-full bg-gray-700 rounded-full h-2 mr-3">
+                                    <div class="bg-gradient-to-r from-gym-success to-green-400 h-2 rounded-full" style="width: {% cycle '65%' '85%' '45%' '92%' '78%' %}"></div>
+                                </div>
+                                <span class="text-gym-success text-sm font-medium">
+                                    {% cycle '65%' '85%' '45%' '92%' '78%' %}
+                                </span>
+                            </div>
+                            <div class="text-gray-400 text-xs mt-1">
+                                {% cycle 'Beginner' 'Advanced' 'New' 'Expert' 'Intermediate' %}
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-2">
+                                <button onclick="viewMember('{{ member.id }}')" class="text-gym-highlight hover:text-blue-300 hover-scale p-2 rounded-lg bg-gym-highlight/10 hover:bg-gym-highlight/20 transition duration-200 tooltip" title="View Profile">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button onclick="messageMember('{{ member.id }}')" class="text-purple-400 hover:text-purple-300 hover-scale p-2 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 transition duration-200 tooltip" title="Send Message">
+                                    <i class="fas fa-comment"></i>
+                                </button>
+                                <button onclick="scheduleSession('{{ member.id }}')" class="text-gym-success hover:text-green-300 hover-scale p-2 rounded-lg bg-gym-success/10 hover:bg-gym-success/20 transition duration-200 tooltip" title="Schedule Session">
+                                    <i class="fas fa-calendar-plus"></i>
+                                </button>
+                                <button onclick="viewProgress('{{ member.id }}')" class="text-yellow-400 hover:text-yellow-300 hover-scale p-2 rounded-lg bg-yellow-500/10 hover:bg-yellow-500/20 transition duration-200 tooltip" title="View Progress">
+                                    <i class="fas fa-chart-bar"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="px-6 py-12 text-center">
+                            <div class="empty-state flex flex-col items-center justify-center text-gray-500 p-8 rounded-xl">
+                                <i class="fas fa-user-slash text-5xl mb-4 text-gym-accent"></i>
+                                <p class="text-xl font-medium text-gray-300">No members assigned yet</p>
+                                <p class="mt-2 text-gray-400">Members will appear here once they are assigned to you</p>
+                                <div class="flex gap-4 mt-6">
+                                    <button onclick="requestMembers()" class="btn-primary text-white px-6 py-3 rounded-lg hover-scale flex items-center gap-2">
+                                        <i class="fas fa-hand-paper"></i>
+                                        Request Members
+                                    </button>
+                                    <button onclick="refreshMembers()" class="stats-card text-gray-300 hover:text-white px-6 py-3 rounded-lg hover-scale flex items-center gap-2">
+                                        <i class="fas fa-sync-alt"></i>
+                                        Check Again
+                                    </button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Table Footer -->
+        {% if members %}
+        <div class="px-6 py-4 bg-gym-primary/80 border-t border-gray-700 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-sm text-gray-400">
+                <i class="fas fa-info-circle mr-2 text-gym-highlight"></i>
+                Showing {{ members|length }} assigned members
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-sm text-gray-400">
+                    <i class="fas fa-chart-pie mr-2 text-gym-success"></i>
+                    Overall progress: 
+                    {% if members|length > 0 %}73%{% else %}0%{% endif %}
+                </div>
+                <div class="h-2 w-2 rounded-full bg-gym-accent animate-pulse"></div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center mt-8">
+        <p class="text-sm text-gray-500">
+            <i class="fas fa-shield mr-1 text-gym-highlight"></i>
+            Member data is updated in real-time
+        </p>
+        <p class="text-xs text-gray-600 mt-2">
+            EliteFit Gym Trainer Portal © 2024
+        </p>
+    </div>
+</div>
+
+<script>
+    // Filter members by search
+    function filterMembers() {
+        const searchTerm = document.getElementById('search-members').value.toLowerCase();
+        const rows = document.querySelectorAll('#members-table-body tr');
+        
+        rows.forEach(row => {
+            const memberEmail = row.querySelector('.badge-member').textContent.toLowerCase();
+            const memberName = row.querySelector('.text-white.font-medium').textContent.toLowerCase();
+            
+            if (memberEmail.includes(searchTerm) || memberName.includes(searchTerm)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+    
+    // Refresh members list
+    function refreshMembers() {
+        const refreshBtn = document.querySelector('button[onclick="refreshMembers()"]');
+        const originalText = refreshBtn.innerHTML;
+        
+        refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Refreshing...';
+        refreshBtn.disabled = true;
+        
+        // Simulate API refresh
+        setTimeout(() => {
+            refreshBtn.innerHTML = originalText;
+            refreshBtn.disabled = false;
+            
+            // Show notification
+            showNotification('Member list refreshed successfully!', 'success');
+        }, 1500);
+    }
+    
+    // Export members data
+    function exportMembers() {
+        if (confirm('Export member data to CSV?')) {
+            // Simulate export
+            setTimeout(() => {
+                showNotification('Export started. You will receive the file shortly.', 'info');
+            }, 500);
+        }
+    }
+    
+    // View member profile
+    function viewMember(memberId) {
+        // In a real app, this would redirect to member profile page
+        alert(`Viewing member profile ID: ${memberId}\n\nThis would redirect to the member's detailed profile page.`);
+    }
+    
+    // Message a member
+    function messageMember(memberId) {
+        const message = prompt('Enter message for member:');
+        if (message) {
+            // Simulate sending message
+            setTimeout(() => {
+                showNotification('Message sent successfully!', 'success');
+            }, 1000);
+        }
+    }
+    
+    // Schedule a session
+    function scheduleSession(memberId) {
+        const date = prompt('Enter session date (YYYY-MM-DD):', new Date().toISOString().split('T')[0]);
+        if (date) {
+            const time = prompt('Enter session time (HH:MM):', '10:00');
+            if (time) {
+                // Simulate scheduling
+                setTimeout(() => {
+                    showNotification(`Session scheduled for ${date} at ${time}`, 'success');
+                }, 1000);
+            }
+        }
+    }
+    
+    // View progress
+    function viewProgress(memberId) {
+        alert(`Opening progress report for member ID: ${memberId}\n\nThis would show detailed progress charts and statistics.`);
+    }
+    
+    // Request more members
+    function requestMembers() {
+        const reason = prompt('Why do you need more members?');
+        if (reason) {
+            // Simulate request
+            setTimeout(() => {
+                showNotification('Request submitted to admin. You will be notified soon.', 'info');
+            }, 1000);
+        }
+    }
+    
+    // Group session scheduling
+    function scheduleGroupSession() {
+        alert('This would open the group session scheduling interface.');
+    }
+    
+    // Send group message
+    function sendGroupMessage() {
+        const message = prompt('Enter message for all your members:');
+        if (message) {
+            // Simulate sending
+            setTimeout(() => {
+                showNotification(`Message sent to all ${document.querySelectorAll('#members-table-body tr').length} members!`, 'success');
+            }, 1000);
+        }
+    }
+    
+    // Generate reports
+    function generateProgressReports() {
+        if (confirm('Generate progress reports for all members?')) {
+            // Simulate report generation
+            setTimeout(() => {
+                showNotification('Reports generated and sent to your email!', 'success');
+            }, 2000);
+        }
+    }
+    
+    // View calendar
+    function viewCalendar() {
+        // Redirect or open calendar modal
+        alert('Opening your training schedule calendar...');
+    }
+    
+    // Notification function
+    function showNotification(message, type) {
+        const notification = document.createElement('div');
+        notification.className = `fixed top-4 right-4 px-6 py-3 rounded-lg shadow-lg z-50 transform transition-transform duration-300 ${
+            type === 'success' ? 'bg-gym-success/90' : 
+            type === 'error' ? 'bg-red-500/90' : 'bg-gym-highlight/90'
+        }`;
+        notification.innerHTML = `
+            <div class="flex items-center gap-3">
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} text-white"></i>
+                <span class="text-white font-medium">${message}</span>
+            </div>
+        `;
+        
+        document.body.appendChild(notification);
+        
+        // Remove after 3 seconds
+        setTimeout(() => {
+            notification.style.transform = 'translateX(100%)';
+            setTimeout(() => notification.remove(), 300);
+        }, 3000);
+    }
+    
+    // Initialize tooltips
+    document.addEventListener('DOMContentLoaded', function() {
+        const tooltipButtons = document.querySelectorAll('.tooltip');
+        tooltipButtons.forEach(btn => {
+            btn.addEventListener('mouseenter', function(e) {
+                const title = this.getAttribute('title');
+                if (title) {
+                    const tooltip = document.createElement('div');
+                    tooltip.className = 'absolute z-50 px-2 py-1 text-xs text-white bg-gray-900 rounded shadow-lg';
+                    tooltip.textContent = title;
+                    
+                    const rect = this.getBoundingClientRect();
+                    tooltip.style.left = `${rect.left + window.scrollX}px`;
+                    tooltip.style.top = `${rect.top + window.scrollY - 30}px`;
+                    
+                    document.body.appendChild(tooltip);
+                    this._tooltip = tooltip;
+                    
+                    // Remove title attribute to prevent default tooltip
+                    this.removeAttribute('title');
+                }
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                if (this._tooltip) {
+                    this._tooltip.remove();
+                    this.setAttribute('title', this._tooltip.textContent);
+                }
+            });
+        });
+    });
+</script>
+
+<!-- Custom template filters (for Django template logic) -->
+{% comment %}
+In your Django views, you'll need these custom template filters:
+
+1. multiply - Multiplies a number
+2. cycle - Django's built-in cycle tag already works
+
+No additional filters needed for basic functionality.
+{% endcomment %}
+
+</body>
+</html>

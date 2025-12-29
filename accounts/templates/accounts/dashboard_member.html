@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Dashboard - EliteFit Gym</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://static.vecteezy.com/system/resources/thumbnails/017/764/451/small/universal-black-and-white-logo-with-the-image-of-a-sports-man-good-for-the-gym-vector.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gym-primary': '#1a202c',
+                        'gym-secondary': '#2d3748',
+                        'gym-accent': '#e53e3e',
+                        'gym-highlight': '#3182ce',
+                        'gym-success': '#38a169',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .sidebar-transition {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-scale {
+            transition: transform 0.2s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: translateY(-2px);
+        }
+        
+        .dashboard-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .stats-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .workout-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .workout-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .meal-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .meal-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .notification-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .notification-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .quick-action {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .quick-action:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(229, 62, 62, 0.3);
+            transform: translateX(5px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #e53e3e 0%, #dd6b20 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(229, 62, 62, 0.3);
+        }
+    </style>
+</head>
+<body class="dashboard-bg text-white">
+    <!-- Main Container -->
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar-transition bg-gym-primary w-64 flex flex-col flex-shrink-0">
+            <!-- Sidebar Header -->
+            <div class="p-6 border-b border-gray-700">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-r from-gym-accent to-orange-500 flex items-center justify-center">
+                        <i class="fas fa-user text-white text-xl"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h2 class="text-xl font-bold">Member Panel</h2>
+                        <p class="text-gray-400 text-sm">Premium Membership</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar Navigation -->
+            <nav class="flex-1 p-4 overflow-y-auto">
+                <!-- Dashboard Section -->
+                <div class="mb-6">
+                    <h3 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-3">Main</h3>
+                    <ul>
+                        <li>
+                            <a href="#dashboard" class="flex items-center p-3 rounded-lg bg-gym-accent text-white mb-2 hover:bg-red-700 transition-colors">
+                                <i class="fas fa-tachometer-alt w-5 mr-3"></i>
+                                <span>My Dashboard</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Profile & Settings -->
+                <div class="mb-6">
+                    <h3 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-3">Account</h3>
+                    <ul>
+                        <li>
+                            <a href="/member-update-password" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gym-secondary mb-2 transition-colors">
+                                <i class="fas fa-user-edit w-5 mr-3"></i>
+                                <span>Update Profile</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/member-update-password" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gym-secondary mb-2 transition-colors">
+                                <i class="fas fa-cog w-5 mr-3"></i>
+                                <span>Account Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Fitness Section -->
+                <div class="mb-6">
+                    <h3 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-3">Fitness</h3>
+                    <ul>
+                        <li>
+                            <a href="/assigned-trainer" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gym-secondary mb-2 transition-colors">
+                                <i class="fas fa-dumbbell w-5 mr-3"></i>
+                                <span>My Trainer</span>
+                                <span class="ml-auto bg-gym-success text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">1</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/member-workout-plans" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gym-secondary mb-2 transition-colors">
+                                <i class="fas fa-running w-5 mr-3"></i>
+                                <span>Workout Plans</span>
+                                <span class="ml-auto bg-gym-highlight text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">{{count_workout_plans}}</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/member-coming-soon" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gym-secondary mb-2 transition-colors">
+                                <i class="fas fa-chart-line w-5 mr-3"></i>
+                                <span>Progress Tracking</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Attendance & Schedule -->
+                <div class="mb-6">
+                    <h3 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-3">Schedule</h3>
+                    <ul>
+                        <li>
+                            <a href="/member-attendance-list" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gym-secondary mb-2 transition-colors">
+                                <i class="fas fa-calendar-check w-5 mr-3"></i>
+                                <span>Attendance Records</span>
+                                <span class="ml-auto bg-orange-300 text-black text-xs rounded-full h-5 w-5 flex items-center justify-center">{{members_attendance_records_count}}</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Notifications -->
+                <div class="mb-6">
+                    <h3 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-3">Notifications</h3>
+                    <ul>
+                        <li>
+                            <a href="/member-coming-soon" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gym-secondary mb-2 transition-colors">
+                                <i class="fas fa-bell w-5 mr-3"></i>
+                                <span>Notifications</span>
+                                <span class="ml-auto bg-yellow-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">5</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <!-- Sidebar Footer -->
+            <div class="p-4 border-t border-gray-700">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-r from-gym-accent to-orange-500 flex items-center justify-center">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium">John Smith</p>
+                            <p class="text-xs text-gray-400">Member since Jan 2023</p>
+                        </div>
+                    </div>
+                    <a href="{% url 'logout' %}" class="text-gray-400 hover:text-red-400 transition-colors" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Top Navigation -->
+            <header class="bg-gym-primary shadow-sm border-b border-gray-700 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <button id="sidebarToggle" class="text-gray-300 hover:text-white lg:hidden">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                        <h1 class="text-2xl font-bold text-white ml-4">Member Dashboard</h1>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <!-- Quick Stats -->
+                        <div class="hidden md:flex items-center space-x-6">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-gym-success/10 flex items-center justify-center mr-2">
+                                    <i class="fas fa-fire text-gym-success"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-300">Calories Burned</p>
+                                    <p class="text-sm font-semibold text-white">2,450</p>
+                                </div>
+                            </div>
+                            
+                            <div class="h-6 border-l border-gray-600"></div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-gym-accent/10 flex items-center justify-center mr-2">
+                                    <i class="fas fa-dumbbell text-gym-accent"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-300">Workout Streak</p>
+                                    <p class="text-sm font-semibold text-white">{{members_attendance_records_count}} days</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Notifications -->
+                        <div class="relative">
+                            <button class="text-gray-300 hover:text-white relative">
+                                <i class="fas fa-bell text-xl"></i>
+                                <span class="absolute -top-1 -right-1 bg-yellow-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">5</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Main Content Area -->
+            <main class="flex-1 overflow-y-auto p-6">
+                <!-- Welcome Section -->
+                <div class="mb-6">
+                    <div class="bg-gradient-to-r from-gym-accent to-orange-600 rounded-xl p-6 text-white">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between">
+                            <div>
+                                <h2 class="text-3xl font-bold mb-2">Welcome back, {{username_member}}!</h2>
+                                <p class="opacity-90">You're making great progress! Keep up the consistency to reach your goals.</p>
+                                <div class="flex items-center mt-4 space-x-4">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-trophy text-yellow-300 mr-2"></i>
+                                        <span>Current Streak: <strong>{{members_attendance_records_count}} days</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 md:mt-0">
+                                <div class="flex items-center space-x-4">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Progress Summary & Trainer Info -->
+                <div class=" gap-6 mb-8">
+                    <!-- Progress Summary -->
+                    
+                    
+                    <!-- My Trainer Card -->
+                    <div class="stats-card rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-bold text-white">My Trainer</h3>
+                            <a href="/assigned-trainer" class="text-gym-accent hover:text-red-400 text-sm font-medium">
+                                View Details →
+                            </a>
+                        </div>
+                        
+                        <div class="flex flex-col items-center text-center mb-6">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-r from-gym-accent to-orange-500 flex items-center justify-center mb-4">
+                                <i class="fas fa-dumbbell text-white text-2xl"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-white">{{trainer}}</h4>
+                            <p class="text-gray-400">Certified Strength Coach</p>
+                            <div class="flex items-center mt-2">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="ml-2 text-gray-400">4.8/5</span>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-400">Specialization</span>
+                                <span class="font-semibold text-white">Strength & Conditioning</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-400">Experience</span>
+                                <span class="font-semibold text-white">8 years</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-400">Next Session</span>
+                                <span class="font-semibold text-white">Tomorrow, 10:30 AM</span>
+                            </div>
+                        </div>
+                        
+                        {% if user.assigned_trainer %}
+                        <a href="{% url 'chat:chat' user.assigned_trainer.id %}">
+                            <button class="w-full mt-6 btn-primary text-white font-medium py-2 px-4 rounded-lg">
+                                <i class="fas fa-comment-alt mr-2"></i>
+                                Message Trainer
+                            </button>
+                        </a>
+                        {% else %}
+                        <p>No trainer assigned yet.</p>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Today's Workout & Diet Plan -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- Today's Workout Plan -->
+                    <div class="stats-card rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-bold text-white">Today's Workout Plan</h3>
+                            <div class="flex items-center">
+                                <span class="bg-gym-accent/20 text-gym-accent text-xs px-2 py-1 rounded-full mr-2">Day 4/5</span>
+                                <a href="#workout-plans" class="text-gym-accent hover:text-red-400 text-sm font-medium">
+                                    View All →
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="workout-item rounded-lg p-4">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-gym-accent/20 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-dumbbell text-gym-accent"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-semibold text-white">Strength Training</p>
+                                        <p class="text-sm text-gray-400">Upper Body Focus</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="font-semibold text-white">45 min</p>
+                                        <p class="text-xs text-gray-500">Duration</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="p-4 bg-gradient-to-r from-gym-accent/10 to-orange-500/10 rounded-lg border border-gym-accent/20">
+                                <h4 class="font-semibold text-white mb-2">Exercises for Today:</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-center text-sm">
+                                        <i class="fas fa-check-circle text-gym-success mr-2"></i>
+                                        <span class="text-gray-300">Bench Press: 3 sets x 10 reps</span>
+                                    </li>
+                                    <li class="flex items-center text-sm">
+                                        <i class="fas fa-check-circle text-gym-success mr-2"></i>
+                                        <span class="text-gray-300">Shoulder Press: 3 sets x 12 reps</span>
+                                    </li>
+                                    <li class="flex items-center text-sm">
+                                        <i class="far fa-circle text-gray-500 mr-2"></i>
+                                        <span class="text-gray-300">Bicep Curls: 3 sets x 15 reps</span>
+                                    </li>
+                                    <li class="flex items-center text-sm">
+                                        <i class="far fa-circle text-gray-500 mr-2"></i>
+                                        <span class="text-gray-300">Tricep Extensions: 3 sets x 15 reps</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                                <span class="text-sm text-gray-400">Completion</span>
+                                <div class="w-32 bg-gray-700 rounded-full h-2">
+                                    <div class="bg-gym-success h-2 rounded-full" style="width: 50%"></div>
+                                </div>
+                                <span class="text-sm font-semibold text-white">50%</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full mt-6 bg-gym-success hover:bg-green-600 text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            Mark as Completed
+                        </button>
+                    </div>
+                    
+                    <!-- Today's Diet Plan -->
+                    <div class="stats-card rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-bold text-white">Today's Diet Plan</h3>
+                            <a href="#diet-plans" class="text-gym-accent hover:text-red-400 text-sm font-medium">
+                                View All →
+                            </a>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <!-- Meal 1 -->
+                            <div class="meal-item rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div class="flex items-center">
+                                        <div class="w-10 h-10 bg-gym-success/20 rounded-lg flex items-center justify-center mr-3">
+                                            <i class="fas fa-egg text-gym-success"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-white">Breakfast</p>
+                                            <p class="text-sm text-gray-400">7:30 AM</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-gym-success/20 text-gym-success text-xs px-2 py-1 rounded-full">Completed</span>
+                                </div>
+                                <p class="text-sm text-gray-300">Oatmeal with berries, 2 boiled eggs, green tea</p>
+                                <p class="text-xs text-gray-500 mt-1">450 calories • 25g protein</p>
+                            </div>
+                            
+                            <!-- Meal 2 -->
+                            <div class="meal-item rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div class="flex items-center">
+                                        <div class="w-10 h-10 bg-yellow-500/20 rounded-lg flex items-center justify-center mr-3">
+                                            <i class="fas fa-drumstick-bite text-yellow-500"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-white">Lunch</p>
+                                            <p class="text-sm text-gray-400">1:00 PM</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-gym-accent/20 text-gym-accent text-xs px-2 py-1 rounded-full">Upcoming</span>
+                                </div>
+                                <p class="text-sm text-gray-300">Grilled chicken breast, quinoa, mixed vegetables</p>
+                                <p class="text-xs text-gray-500 mt-1">650 calories • 45g protein</p>
+                            </div>
+                            
+                            <!-- Meal 3 -->
+                            <div class="meal-item rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div class="flex items-center">
+                                        <div class="w-10 h-10 bg-gym-highlight/20 rounded-lg flex items-center justify-center mr-3">
+                                            <i class="fas fa-fish text-gym-highlight"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-white">Dinner</p>
+                                            <p class="text-sm text-gray-400">7:00 PM</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-gray-600 text-gray-300 text-xs px-2 py-1 rounded-full">Pending</span>
+                                </div>
+                                <p class="text-sm text-gray-300">Salmon fillet, sweet potato, steamed broccoli</p>
+                                <p class="text-xs text-gray-500 mt-1">550 calories • 40g protein</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-gradient-to-r from-yellow-500/10 to-green-500/10 rounded-lg">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-semibold text-white">Daily Nutrition Goal</span>
+                                <span class="font-bold text-white">1,650/2,000 cal</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2 mb-1">
+                                <div class="bg-yellow-500 h-2 rounded-full" style="width: 82%"></div>
+                            </div>
+                            <div class="flex justify-between text-xs text-gray-400">
+                                <span>82% complete</span>
+                                <span>350 cal remaining</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Notifications & Recent Attendance -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Notifications -->
+                    <div class="lg:col-span-2 stats-card rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-bold text-white">Recent Notifications</h3>
+                            <a href="#notifications" class="text-gym-accent hover:text-red-400 text-sm font-medium">
+                                View All →
+                            </a>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <!-- Notification 1 -->
+                            <div class="notification-item rounded-lg p-4">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-yellow-500/20 rounded-full flex items-center justify-center mr-4">
+                                        <i class="fas fa-bell text-yellow-500"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between">
+                                            <p class="font-semibold text-white">Session Reminder</p>
+                                            <span class="text-xs text-gray-500">2 hours ago</span>
+                                        </div>
+                                        <p class="text-sm text-gray-400 mt-1">Your training session with Alex is tomorrow at 10:30 AM</p>
+                                    </div>
+                                    <span class="ml-4 bg-yellow-500/20 text-yellow-500 text-xs px-2 py-1 rounded-full">New</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Notification 2 -->
+                            <div class="notification-item rounded-lg p-4">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-gym-success/20 rounded-full flex items-center justify-center mr-4">
+                                        <i class="fas fa-trophy text-gym-success"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between">
+                                            <p class="font-semibold text-white">Achievement Unlocked!</p>
+                                            <span class="text-xs text-gray-500">1 day ago</span>
+                                        </div>
+                                        <p class="text-sm text-gray-400 mt-1">You've completed 7 consecutive workout days!</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Notification 3 -->
+                            <div class="notification-item rounded-lg p-4">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-gym-accent/20 rounded-full flex items-center justify-center mr-4">
+                                        <i class="fas fa-dumbbell text-gym-accent"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between">
+                                            <p class="font-semibold text-white">Plan Updated</p>
+                                            <span class="text-xs text-gray-500">2 days ago</span>
+                                        </div>
+                                        <p class="text-sm text-gray-400 mt-1">Your trainer has updated your workout plan</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Attendance & Quick Actions -->
+                    <div class="stats-card rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-white mb-6">Attendance This Month</h3>
+                        
+                        <!-- Attendance Calendar -->
+                        <div class="grid grid-cols-7 gap-1 mb-6">
+                            <div class="text-center text-xs font-semibold text-gray-500 py-2">M</div>
+                            <div class="text-center text-xs font-semibold text-gray-500 py-2">T</div>
+                            <div class="text-center text-xs font-semibold text-gray-500 py-2">W</div>
+                            <div class="text-center text-xs font-semibold text-gray-500 py-2">T</div>
+                            <div class="text-center text-xs font-semibold text-gray-500 py-2">F</div>
+                            <div class="text-center text-xs font-semibold text-gray-500 py-2">S</div>
+                            <div class="text-center text-xs font-semibold text-gray-500 py-2">S</div>
+                            
+                            <!-- Calendar Days -->
+                            <div class="text-center py-2"></div>
+                            <div class="text-center py-2"></div>
+                            <div class="text-center py-2"></div>
+                            <div class="text-center py-2 bg-gym-success/20 text-gym-success rounded-full">1</div>
+                            <div class="text-center py-2 bg-gym-success/20 text-gym-success rounded-full">2</div>
+                            <div class="text-center py-2"></div>
+                            <div class="text-center py-2"></div>
+                            
+                            <div class="text-center py-2"></div>
+                            <div class="text-center py-2 bg-gym-success/20 text-gym-success rounded-full">4</div>
+                            <div class="text-center py-2"></div>
+                            <div class="text-center py-2 bg-gym-success/20 text-gym-success rounded-full">6</div>
+                            <div class="text-center py-2 bg-gym-success/20 text-gym-success rounded-full">7</div>
+                            <div class="text-center py-2"></div>
+                            <div class="text-center py-2 bg-yellow-500/20 text-yellow-500 rounded-full">9</div>
+                            
+                            <div class="text-center py-2 bg-gym-success/20 text-gym-success rounded-full">10</div>
+                            <div class="text-center py-2"></div>
+                            <div class="text-center py-2 bg-gym-success/20 text-gym-success rounded-full">12</div>
+                            <div class="text-center py-2"></div>
+                            <div class="text-center py-2 bg-gym-success/20 text-gym-success rounded-full">14</div>
+                            <div class="text-center py-2"></div>
+                            <div class="text-center py-2"></div>
+                            
+                            <div class="text-center py-2 bg-gym-success/20 text-gym-success rounded-full">17</div>
+                            <div class="text-center py-2"></div>
+                            <div class="text-center py-2"></div>
+                            <div class="text-center py-2 bg-gym-accent/20 text-gym-accent rounded-full">20</div>
+                            <div class="text-center py-2"></div>
+                            <div class="text-center py-2"></div>
+                            <div class="text-center py-2"></div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <p class="text-sm text-gray-400">Attendance Rate</p>
+                                <p class="text-2xl font-bold text-white">85%</p>
+                            </div>
+                            <a href="#attendance" class="text-gym-accent hover:text-red-400 text-sm font-medium">
+                                View Details →
+                            </a>
+                        </div>
+                        
+                        <!-- Quick Actions -->
+                        <div class="space-y-3">
+                            <a href="#book-session" class="block quick-action rounded-lg p-4">
+                                <div class="flex items-center">
+                                    <div class="bg-gym-accent/20 p-2 rounded-full mr-3">
+                                        <i class="fas fa-calendar-plus text-gym-accent"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-white">Book New Session</p>
+                                        <p class="text-gray-400 text-sm">Schedule with your trainer</p>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-gray-500"></i>
+                                </div>
+                            </a>
+                            
+                            <a href="#progress" class="block quick-action rounded-lg p-4">
+                                <div class="flex items-center">
+                                    <div class="bg-gym-success/20 p-2 rounded-full mr-3">
+                                        <i class="fas fa-chart-line text-gym-success"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-white">Update Progress</p>
+                                        <p class="text-gray-400 text-sm">Log weight & measurements</p>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-gray-500"></i>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <!-- Legend -->
+                        <div class="mt-6 pt-4 border-t border-gray-700">
+                            <div class="flex items-center space-x-4 text-xs">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 rounded-full bg-gym-success mr-1"></div>
+                                    <span class="text-gray-400">Present</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500 mr-1"></div>
+                                    <span class="text-gray-400">Late</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 rounded-full bg-gym-accent mr-1"></div>
+                                    <span class="text-gray-400">Upcoming</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Sidebar on Mobile
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('hidden');
+            sidebar.classList.toggle('absolute');
+            sidebar.classList.toggle('z-50');
+            sidebar.classList.toggle('h-full');
+        });
+        
+        // Handle sidebar link clicks
+        document.querySelectorAll('aside a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if(this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const target = this.getAttribute('href').substring(1);
+                    
+                    // Show notification based on clicked link
+                    const notifications = {
+                        'dashboard': 'Loading your fitness dashboard...',
+                        'profile': 'Opening profile editor...',
+                        'trainer': 'Loading trainer details...',
+                        'workout-plans': 'Opening workout plans...',
+                        'diet-plans': 'Loading diet plans...',
+                        'progress': 'Opening progress tracker...',
+                        'attendance': 'Loading attendance records...',
+                        'schedule': 'Opening training schedule...',
+                        'book-session': 'Opening session booking...',
+                        'notifications': 'Loading notifications...',
+                        'reminders': 'Viewing reminders...',
+                        'settings': 'Opening account settings...'
+                    };
+                    
+                    
+                    // Update active link
+                    document.querySelectorAll('aside a').forEach(a => {
+                        a.classList.remove('bg-gym-accent', 'text-white', 'hover:bg-red-700');
+                        a.classList.add('text-gray-300', 'hover:bg-gym-secondary');
+                    });
+                    
+                    this.classList.remove('text-gray-300', 'hover:bg-gym-secondary');
+                    this.classList.add('bg-gym-accent', 'text-white', 'hover:bg-red-700');
+                }
+            });
+        });
+        
+        // Set dashboard as active by default
+        document.querySelector('a[href="#dashboard"]').classList.remove('text-gray-300', 'hover:bg-gym-secondary');
+        document.querySelector('a[href="#dashboard"]').classList.add('bg-gym-accent', 'text-white', 'hover:bg-red-700');
+        
+        // Mark workout as completed
+        const markCompletedBtn = document.querySelector('.bg-gym-success.hover\\:bg-green-600');
+        if(markCompletedBtn) {
+            markCompletedBtn.addEventListener('click', function() {
+                // Update progress bar
+                const progressBar = document.querySelector('.bg-gym-success.h-2');
+                if(progressBar) {
+                    progressBar.style.width = '100%';
+                }
+                
+                // Update checkboxes
+                document.querySelectorAll('.fa-circle').forEach(circle => {
+                    circle.classList.remove('fa-circle', 'text-gray-500');
+                    circle.classList.add('fa-check-circle', 'text-gym-success');
+                });
+                
+                // Update button text
+                this.innerHTML = '<i class="fas fa-check mr-2"></i> Workout Completed!';
+                this.classList.remove('bg-gym-success', 'hover:bg-green-600');
+                this.classList.add('bg-gray-600', 'hover:bg-gray-700');
+                this.disabled = true;
+                
+                // Show success message
+                alert('Great job! Workout marked as completed. Keep up the good work!');
+            });
+        }
+        
+        // Update all progress circles
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update progress circle animation
+            const progressCircle = document.querySelector('.text-yellow-500');
+            if(progressCircle) {
+                setTimeout(() => {
+                    progressCircle.style.transition = 'stroke-dashoffset 1s ease-in-out';
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>

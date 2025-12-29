@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Workout Plans | EliteFit Gym</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            margin: 0;
+            padding: 30px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .back-link {
+            display: inline-block;
+            color: #a0aec0;
+            text-decoration: none;
+            margin-bottom: 25px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(229, 62, 62, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        h2 {
+            color: white;
+            margin-bottom: 30px;
+            font-size: 32px;
+            font-weight: bold;
+            border-bottom: 2px solid rgba(229, 62, 62, 0.5);
+            padding-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: rgba(229, 62, 62, 0.2);
+            color: white;
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 14px;
+            border-bottom: 2px solid rgba(229, 62, 62, 0.3);
+        }
+        
+        td {
+            padding: 16px 15px;
+            color: #e2e8f0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        
+        tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        tr:nth-child(even):hover td {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .plan-type {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .type-beginner { background: rgba(49, 130, 206, 0.2); color: #4299e1; }
+        .type-fat_loss { background: rgba(56, 161, 105, 0.2); color: #38a169; }
+        .type-muscle_gain { background: rgba(214, 158, 46, 0.2); color: #d69e2e; }
+        .type-strength { background: rgba(197, 48, 48, 0.2); color: #c53030; }
+        .type-full_body { background: rgba(102, 51, 153, 0.2); color: #805ad5; }
+        .type-advanced { background: rgba(237, 137, 54, 0.2); color: #ed8936; }
+        
+        .empty-state {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 60px 40px;
+            text-align: center;
+            border-radius: 12px;
+            color: #a0aec0;
+            font-style: italic;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .duration-badge {
+            display: inline-block;
+            background: rgba(229, 62, 62, 0.1);
+            color: #e53e3e;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .no-notes {
+            color: #a0aec0;
+            font-style: italic;
+        }
+        
+        .footer-link {
+            display: inline-block;
+            color: #a0aec0;
+            text-decoration: none;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .footer-link:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(229, 62, 62, 0.3);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href='/member-dashboard' class="back-link">← Back to Dashboard</a>
+        
+        <h2>My Workout Plans</h2>
+
+        {% if plans %}
+        <table>
+            <tr>
+                <th>Trainer</th>
+                <th>Plan Type</th>
+                <th>Duration</th>
+                <th>Goal</th>
+                <th>Notes</th>
+                <th>Created</th>
+            </tr>
+
+            {% for plan in plans %}
+            <tr>
+                <td>{{ plan.trainer }}</td>
+                <td>
+                    <span class="plan-type type-{{ plan.plan_type }}">
+                        {{ plan.get_plan_type_display }}
+                    </span>
+                </td>
+                <td>
+                    <span class="duration-badge">{{ plan.duration_weeks }} weeks</span>
+                </td>
+                <td>{{ plan.goal }}</td>
+                <td>
+                    {% if plan.notes %}
+                        {{ plan.notes }}
+                    {% else %}
+                        <span class="no-notes">—</span>
+                    {% endif %}
+                </td>
+                <td>{{ plan.created_at|date:"Y-m-d" }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">💪</div>
+            <p style="font-size: 18px; margin-bottom: 10px;">No workout plans assigned yet</p>
+            <p style="font-size: 14px;">Your trainer will assign workout plans to you soon</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

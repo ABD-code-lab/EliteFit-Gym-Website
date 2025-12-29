@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainer Messages | EliteFit Gym</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            margin: 0;
+            padding: 40px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .back-link {
+            display: inline-block;
+            color: #a0aec0;
+            text-decoration: none;
+            margin-bottom: 30px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(229, 62, 62, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .page-title {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 36px;
+            font-weight: bold;
+            border-bottom: 2px solid rgba(229, 62, 62, 0.5);
+            padding-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .message-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+        
+        .message-section:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(229, 62, 62, 0.3);
+        }
+        
+        .section-title {
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(229, 62, 62, 0.3);
+            padding-bottom: 15px;
+        }
+        
+        .section-title i {
+            color: #e53e3e;
+            margin-right: 12px;
+        }
+        
+        .members-list {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .member-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .member-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(229, 62, 62, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .member-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .member-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #e53e3e 0%, #dd6b20 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .member-details {
+            flex: 1;
+        }
+        
+        .member-name {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+        
+        .member-email {
+            color: #cbd5e0;
+            font-size: 15px;
+        }
+        
+        .message-btn {
+            background: linear-gradient(90deg, #e53e3e 0%, #dd6b20 100%);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .message-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(229, 62, 62, 0.3);
+        }
+        
+        .no-members {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            color: #a0aec0;
+            font-style: italic;
+        }
+        
+        .no-members-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+            display: block;
+        }
+        
+        .no-members-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .no-members-subtitle {
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .footer-link {
+            display: inline-block;
+            color: #a0aec0;
+            text-decoration: none;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .footer-link:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(229, 62, 62, 0.3);
+            transform: translateY(-2px);
+        }
+    </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <a href='/trainer-dashboard' class="back-link">
+            <i class="fas fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+        
+        <h1 class="page-title">Message Your Members</h1>
+        
+        {% if user.role == 'trainer' %}
+        <div class="message-section">
+            <h2 class="section-title">
+                <i class="fas fa-comments"></i>
+                Available Members
+            </h2>
+            
+            {% if user.members.exists %}
+                <div class="members-list">
+                    {% for member in user.members.all %}
+                        <a href="{% url 'chat:chat' member.id %}" class="member-card">
+                            <div class="member-info">
+                                <div class="member-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="member-details">
+                                    <div class="member-name">{{ member.name|default:"Member" }}</div>
+                                    <div class="member-email">{{ member.email }}</div>
+                                </div>
+                                <button class="message-btn">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Message
+                                </button>
+                            </div>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="no-members">
+                    <i class="fas fa-users no-members-icon"></i>
+                    <div class="no-members-title">No members assigned yet</div>
+                    <p class="no-members-subtitle">Members will appear here once they are assigned to you.</p>
+                </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
